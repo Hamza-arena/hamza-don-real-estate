@@ -23,6 +23,19 @@ data/incoming/**
 !data/listings/listings_template.csv
 !data/incoming/.gitkeep
 !data/incoming/source_manifest.example.json
+!data/incoming/property/
+data/incoming/property/*.zip
+!data/incoming/property/source_manifest.json
+!data/incoming/property/opendata-zameen-property-data.csv
+!data/incoming/property/opendata-zameen-updated.csv
+!data/incoming/property/property-balanced.csv
+!data/incoming/property/property-balanced.manifest.json
+!data/incoming/property/search_catalog.csv
+!data/incoming/property/search_catalog.audit.json
+!data/external/
+!data/external/pakistan_housing/
+!data/external/pakistan_housing/*.csv
+!data/external/pakistan_housing/manifest.json
 !data/risk/risk_train.csv
 !data/valuation/valuation_train.csv
 !data/profit/profit_train.csv
@@ -45,3 +58,6 @@ artifacts/reports/**
 !artifacts/models/profit/synthetic-v2/*.joblib
 !artifacts/reports/synthetic-v2/
 !artifacts/reports/synthetic-v2/*
+!artifacts/models/valuation/champion-balanced-real-property-20261215/
+!artifacts/models/valuation/champion-balanced-real-property-20261215/*.json
+!artifacts/models/valuation/champion-balanced-real-property-20261215/*.joblib

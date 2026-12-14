@@ -1,0 +1,159 @@
+{
+  "model_name": "valuation",
+  "version": "champion-balanced-real-property-20261215",
+  "feature_names": [
+    "city",
+    "location",
+    "province_name",
+    "property_type",
+    "area_sqft",
+    "bedrooms",
+    "bathrooms",
+    "latitude",
+    "longitude",
+    "date_year",
+    "date_month"
+  ],
+  "target_column": "sale_price_pkr",
+  "training_data": "data\\incoming\\property\\property-balanced.csv",
+  "training_data_provenance": "verified_real",
+  "deployment_approved": true,
+  "created_at_utc": "2026-12-14T20:34:12.326030+00:00",
+  "bundle_schema": 2,
+  "output_transform": "log1p",
+  "target_semantics": "historical listing asking price PKR",
+  "training_data_sha256": "880a6d7108b819a8f4414107e3a21cef95e6e5600239da7bc775cd1e575793f9",
+  "dataset_audit": {
+    "source_file": "D:\\Hamza Don real estate\\data\\incoming\\property\\property-balanced.csv",
+    "source_member": "property-balanced.csv",
+    "source_sha256": "880a6d7108b819a8f4414107e3a21cef95e6e5600239da7bc775cd1e575793f9",
+    "delimiter": ",",
+    "original_rows": 25901,
+    "sale_rows": 25901,
+    "excluded_non_sale_rows": 0,
+    "invalid_target_or_required_rows": 0,
+    "duplicate_identifier_rows_removed": 0,
+    "rows_after_cleaning": 25901,
+    "quarantined_rows": 0,
+    "review_rules": "sale-only rows, strict PKR parsing, Marla/Kanal area parsing, malformed/nonpositive target quarantine",
+    "rule_note": "No invented market-price, room-count, or city-boundary thresholds are applied.",
+    "date_min": "2018-08-07 00:00:00",
+    "date_max": "2019-08-06 00:00:00",
+    "missing_percent": {
+      "city": 0.0,
+      "location": 0.0,
+      "province_name": 0.0,
+      "property_type": 0.0,
+      "area_sqft": 0.015,
+      "bedrooms": 0.0,
+      "bathrooms": 0.0,
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "date_year": 0.0,
+      "date_month": 0.0,
+      "sale_price_pkr": 0.0
+    },
+    "invalid_coordinate_rows": 0,
+    "asking_price_target": true,
+    "area_conversion": {
+      "marla_sqft": 225,
+      "kanal_marla": 20
+    }
+  },
+  "evaluation": {
+    "input_audit": {
+      "source_file": "D:\\Hamza Don real estate\\data\\incoming\\property\\property-balanced.csv",
+      "source_member": "property-balanced.csv",
+      "source_sha256": "880a6d7108b819a8f4414107e3a21cef95e6e5600239da7bc775cd1e575793f9",
+      "delimiter": ",",
+      "original_rows": 25901,
+      "sale_rows": 25901,
+      "excluded_non_sale_rows": 0,
+      "invalid_target_or_required_rows": 0,
+      "duplicate_identifier_rows_removed": 0,
+      "rows_after_cleaning": 25901,
+      "quarantined_rows": 0,
+      "review_rules": "sale-only rows, strict PKR parsing, Marla/Kanal area parsing, malformed/nonpositive target quarantine",
+      "rule_note": "No invented market-price, room-count, or city-boundary thresholds are applied.",
+      "date_min": "2018-08-07 00:00:00",
+      "date_max": "2019-08-06 00:00:00",
+      "missing_percent": {
+        "city": 0.0,
+        "location": 0.0,
+        "province_name": 0.0,
+        "property_type": 0.0,
+        "area_sqft": 0.015,
+        "bedrooms": 0.0,
+        "bathrooms": 0.0,
+        "latitude": 0.0,
+        "longitude": 0.0,
+        "date_year": 0.0,
+        "date_month": 0.0,
+        "sale_price_pkr": 0.0
+      },
+      "invalid_coordinate_rows": 0,
+      "asking_price_target": true,
+      "area_conversion": {
+        "marla_sqft": 225,
+        "kanal_marla": 20
+      }
+    },
+    "rows": 25901,
+    "selected": {
+      "model": "random_forest",
+      "seconds": 51.95617799999309,
+      "mae_pkr": 8079907.225170943,
+      "r2": 0.8359275105224343,
+      "within_10_percent": 32.027027027027025,
+      "within_20_percent": 57.00772200772201,
+      "within_40_percent": 81.89189189189189,
+      "count": 5180
+    },
+    "results": [
+      {
+        "model": "random_forest",
+        "seconds": 51.95617799999309,
+        "mae_pkr": 8079907.225170943,
+        "r2": 0.8359275105224343,
+        "within_10_percent": 32.027027027027025,
+        "within_20_percent": 57.00772200772201,
+        "within_40_percent": 81.89189189189189,
+        "count": 5180
+      },
+      {
+        "model": "extra_trees",
+        "seconds": 45.001138899999205,
+        "mae_pkr": 9165064.351459267,
+        "r2": 0.7845552611728456,
+        "within_10_percent": 27.81853281853282,
+        "within_20_percent": 50.44401544401544,
+        "within_40_percent": 78.3976833976834,
+        "count": 5180
+      },
+      {
+        "model": "gradient_boosting",
+        "seconds": 5.323000599993975,
+        "mae_pkr": 9978115.112207947,
+        "r2": 0.7649162039157048,
+        "within_10_percent": 22.876447876447877,
+        "within_20_percent": 43.14671814671815,
+        "within_40_percent": 75.2895752895753,
+        "count": 5180
+      }
+    ]
+  },
+  "git_commit": "0f9a295",
+  "balanced_training": true,
+  "balance_method": "downsample city x property_type x fixed log-price band; no duplicated listings",
+  "training_rows": 25901,
+  "source_reference": "https://www.kaggle.com/datasets/huzzefakhan/zameencom-property-data-pakistan",
+  "source_license": "CC0: Public Domain",
+  "source_verified_at": "2026-12-15",
+  "approval_basis": "Selected by identical grouped holdout comparison against Random Forest, Extra Trees, and Gradient Boosting; source rows were balanced without duplication.",
+  "limitations": [
+    "Historical 2018-2019 asking prices",
+    "Current market accuracy unverified",
+    "Not a completed transaction-price model",
+    "Rent and aggregate housing datasets kept as separate benchmarks"
+  ]
+}

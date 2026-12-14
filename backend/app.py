@@ -73,15 +73,18 @@ def create_app(test_config=None):
     from backend.agent_api import agent_api
     from backend.auth_api import auth_api
     from backend.user_api import user_api
+    from backend.public_api import public_api
 
     app.register_blueprint(web)
     app.register_blueprint(admin)
     app.register_blueprint(agent_api)
     app.register_blueprint(auth_api)
     app.register_blueprint(user_api)
+    app.register_blueprint(public_api)
 
     frontend_dir = Path(__file__).resolve().parents[1] / "frontend"
     app.config["HDRE_FRONTEND_DIR"] = str(frontend_dir)
+    app.config["HDRE_SEARCH_CATALOG"] = str(Path(__file__).resolve().parents[1] / "data" / "incoming" / "property" / "search_catalog.csv")
 
     @app.get("/portal/")
     def frontend_portal_home():

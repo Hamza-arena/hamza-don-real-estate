@@ -1,0 +1,29 @@
+{
+  "source_reference": "https://www.kaggle.com/datasets/huzzefakhan/zameencom-property-data-pakistan",
+  "source_license": "CC0: Public Domain",
+  "source_license_reference": "https://www.kaggle.com/datasets/huzzefakhan/zameencom-property-data-pakistan",
+  "source_archive": "zameencom-property-data-pakistan.zip",
+  "source_archive_sha256": "62da355d51c7a64fbf60ddb365bb1cbe892625cdb8d8b535bbb35ad46354d0d9",
+  "source_member": "Property.csv",
+  "source_member_sha256": "6ae4408d335619a2b0386721ea9512b00211fab8c5c7e76b93f50522331704f9",
+  "downloaded_at": "2026-12-15",
+  "verified_against_local_archive": "Property.csv.zip contains the same Property.csv member hash",
+  "target_semantics": "historical listing asking price in PKR, not completed transaction price",
+  "coverage": "2018-08-05 through 2019-08-06",
+  "permitted_use_status": "public_open_data",
+  "alternate_open_data_mirror": {
+    "publisher": "Open Data Pakistan / CHISEL @ LUMS",
+    "license": "Creative Commons Attribution",
+    "dataset_reference": "https://www.opendata.com.pk/dataset/property-data-for-pakistan",
+    "resource_urls": [
+      "https://opendata.com.pk/dataset/9e959916-1cfc-4e28-85c8-f10ff63e5df2/resource/2cb1eeea-8dff-41b4-845f-28b8d75ca23b/download/zameen-property-data.csv",
+      "https://opendata.com.pk/dataset/9e959916-1cfc-4e28-85c8-f10ff63e5df2/resource/8c882a14-ee3f-4534-a15f-5fec2319d5e5/download/zameen-updated.csv"
+    ],
+    "rows": 168446,
+    "relationship_to_training_data": "verified row-level subset of the local 191393-row export; retained as an attribution and provenance mirror, not concatenated to avoid duplicate training rows",
+    "sha256": {
+      "opendata-zameen-property-data.csv": "fd65fc8a67ec8cb5af85c1cd516b5a78537f3db808d70a246fc1587044d7d126",
+      "opendata-zameen-updated.csv": "e8bfdd4402c77d5de995736d767a3c11c9b27b2dd3a5930e269e4de64785bc2"
+    }
+  }
+}

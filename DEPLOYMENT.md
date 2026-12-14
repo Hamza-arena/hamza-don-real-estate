@@ -29,3 +29,7 @@ gunicorn --bind 0.0.0.0:8000 --workers 2 --threads 4 --timeout 60 wsgi:app
 Do not set `HDRE_LISTINGS_CSV` to a scraped or unlicensed source. Keep `HDRE_SYNTHETIC_DEMO=false` for the normal protected mode unless you are deliberately demonstrating the clearly labeled synthetic workflow. Real recommendations require a provenance-documented listing source and independently approved real-data bundles for Risk, Valuation, and Profit; no deployment setting bypasses that gate.
 
 Before starting deployment, verify `/healthz`, `/readyz`, login/logout for all roles, CSRF-protected writes, database backups, HTTPS termination, allowed origins, log redaction, and a rollback plan. This file documents the runbook only; it does not publish or deploy the service.
+
+## Valuation model review gate
+
+The supplied `Property.csv.zip` is a listing export. The valuation trainer records its source hash and produces an asking-price model with `deployment_approved: false`. Review the cleaning report, license/terms, random and geographic metrics, small-price MAPE behavior, and the asking-versus-transaction limitation before approving a bundle. Approval is a deliberate metadata change by the model owner; staging can exercise the API, but no staging flag can turn an unapproved or synthetic model into a production model.

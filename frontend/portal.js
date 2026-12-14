@@ -24,7 +24,9 @@ portalMenu?.addEventListener("click", () => {
 // The feature pages intentionally work with local sample entries only.
 const propertyGrid = document.querySelector("#property-results");
 if (propertyGrid) {
-  const cards = [...propertyGrid.querySelectorAll(".portal-property-card")];
+  let cards = [...propertyGrid.querySelectorAll(".portal-property-card")];
+  let catalogMode = false;
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const citySelect = document.querySelector("#filter-city");
   const typeSelect = document.querySelector("#filter-type");
   const budgetInput = document.querySelector("#max-budget");
@@ -68,20 +70,50 @@ if (propertyGrid) {
       if (matches) visibleCount += 1;
     }
 
-    resultCount.textContent = `${visibleCount} sample ${visibleCount === 1 ? "property" : "properties"} found`;
+    resultCount.textContent = `${visibleCount} ${catalogMode ? "real" : "sample"} ${visibleCount === 1 ? "property" : "properties"} found`;
     noResults.hidden = visibleCount !== 0;
     budgetValue.textContent = formatCrore(maxBudget);
   }
 
-  citySelect.addEventListener("change", filterCards);
-  typeSelect.addEventListener("change", filterCards);
-  budgetInput.addEventListener("input", filterCards);
-  aiOnly.addEventListener("change", filterCards);
+  async function fetchRealCatalog() {
+    const params = new URLSearchParams({ limit: "100", city: citySelect.value, property_type: typeSelect.value, max_price_pkr: budgetInput.value, min_bedrooms: String(minBedrooms) });
+    if (keyword) params.set("query", keyword);
+    resultCount.textContent = "Loading real listings…";
+    try {
+      const response = await fetch(`/api/public/properties/search?${params}`);
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Real listing search is unavailable.");
+      propertyGrid.replaceChildren();
+      for (const item of payload.items) {
+        const card = document.createElement("article");
+        card.className = "portal-property-card";
+        card.dataset.city = item.city; card.dataset.type = item.property_type; card.dataset.price = item.asking_price_pkr; card.dataset.beds = item.bedrooms || 0; card.dataset.match = "100"; card.dataset.search = `${item.property_type} ${item.location} ${item.city}`.toLowerCase();
+        const photo = document.createElement("div"); photo.className = "portal-property-photo catalog-photo"; photo.innerHTML = "<span class=photo-sale>REAL CATALOG</span>";
+        const copy = document.createElement("div"); copy.className = "property-card-copy";
+        const predictionUrl = `property-insights.html?city=${encodeURIComponent(item.city)}&location=${encodeURIComponent(item.location)}&property_type=${encodeURIComponent(item.property_type)}&area_sqft=${encodeURIComponent(item.area_sqft || "")}&bedrooms=${encodeURIComponent(item.bedrooms || "")}&bathrooms=${encodeURIComponent(item.bathrooms || "")}&latitude=${encodeURIComponent(item.latitude)}&longitude=${encodeURIComponent(item.longitude)}`;
+        copy.innerHTML = `<div class="property-name-row"><span><h2>${escapeHtml(item.property_type.replace(/\b\w/g, c => c.toUpperCase()))}</h2><small>⌖ ${escapeHtml(item.location)}, ${escapeHtml(item.city)}</small></span><b class="fair-chip">Verified source</b></div><div class="property-features"><span>▱ ${item.area_sqft ? Number(item.area_sqft).toLocaleString() : "—"} sqft</span><span>♙ ${item.bedrooms ?? "—"} Bed</span><span>▢ ${item.bathrooms ?? "—"} Bath</span></div><div class="property-price-row"><span><small>Historical asking price</small><strong>PKR ${Number(item.asking_price_pkr).toLocaleString("en-PK")}</strong></span><a href="${predictionUrl}">Predict →</a></div>`;
+        card.append(photo, copy); propertyGrid.append(card);
+      }
+      cards = [...propertyGrid.querySelectorAll(".portal-property-card")];
+      resultCount.textContent = `${payload.total.toLocaleString()} real listings found`;
+      noResults.hidden = payload.items.length !== 0;
+      document.querySelector(".results-toolbar small").textContent = "Verified real listing catalog · Pakistan";
+    } catch (error) {
+      resultCount.textContent = "Real listing search unavailable";
+      noResults.hidden = false;
+      noResults.querySelector("b").textContent = error.message;
+    }
+  }
+
+  citySelect.addEventListener("change", () => catalogMode ? fetchRealCatalog() : filterCards());
+  typeSelect.addEventListener("change", () => catalogMode ? fetchRealCatalog() : filterCards());
+  budgetInput.addEventListener("input", () => catalogMode ? fetchRealCatalog() : filterCards());
+  aiOnly?.addEventListener("change", filterCards);
   document.querySelectorAll(".filter-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       minBedrooms = Number(chip.dataset.bedrooms);
       document.querySelectorAll(".filter-chip").forEach((item) => item.classList.toggle("active", item === chip));
-      filterCards();
+      catalogMode ? fetchRealCatalog() : filterCards();
     });
   });
 
@@ -95,7 +127,7 @@ if (propertyGrid) {
     keyword = "";
     naturalInput.value = "";
     document.querySelectorAll(".filter-chip").forEach((chip) => chip.classList.toggle("active", chip.dataset.bedrooms === "0"));
-    filterCards();
+    catalogMode ? fetchRealCatalog() : filterCards();
   });
 
   document.querySelector("#sort-results").addEventListener("change", (event) => {
@@ -112,7 +144,7 @@ if (propertyGrid) {
     const query = value.trim().toLocaleLowerCase();
     if (!query) {
       keyword = "";
-      filterCards();
+      catalogMode ? fetchRealCatalog() : filterCards();
       return;
     }
     if (query.includes("near school")) {
@@ -140,7 +172,7 @@ if (propertyGrid) {
 
     const stopWords = new Set(["in", "under", "below", "up", "to", "the", "with", "for", "and", "bed", "beds", "bedroom", "bedrooms", "house", "home", "cr", "crore", "good", "yield", "rental", "low", "risk", "ai", "pick", "picks", "near", "school", "schools"]);
     keyword = query.replace(/\b\d+(?:\.\d+)?\s*(?:cr|crore)\b/g, " ").split(/[^a-z0-9-]+/).filter((term) => term && !stopWords.has(term) && !/^\d+$/.test(term)).join(" ");
-    filterCards();
+    catalogMode ? fetchRealCatalog() : filterCards();
     document.querySelector("#results").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -327,6 +359,8 @@ if (propertyGrid) {
   }
   document.querySelectorAll(".filter-chip").forEach(chip => chip.classList.toggle("active", Number(chip.dataset.bedrooms) === minBedrooms));
   filterCards();
+  catalogMode = true;
+  fetchRealCatalog();
 }
 
 const offerRows = document.querySelector("#offer-rows");

@@ -1,0 +1,37 @@
+{
+  "source_file": "D:\\Hamza Don real estate\\data\\incoming\\property\\Property.csv.zip",
+  "source_member": "Property.csv",
+  "source_sha256": "db702031c09af8584176979de53855bfe8107f94502acbf3085defb11e8ffc9b",
+  "delimiter": ";",
+  "original_rows": 191393,
+  "sale_rows": 127018,
+  "excluded_non_sale_rows": 64375,
+  "invalid_target_or_required_rows": 2,
+  "duplicate_identifier_rows_removed": 0,
+  "rows_after_cleaning": 127016,
+  "quarantined_rows": 2,
+  "review_rules": "sale-only rows, strict PKR parsing, Marla/Kanal area parsing, malformed/nonpositive target quarantine",
+  "rule_note": "No invented market-price, room-count, or city-boundary thresholds are applied.",
+  "date_min": "2018-08-05 00:00:00",
+  "date_max": "2019-08-06 00:00:00",
+  "missing_percent": {
+    "city": 0.0,
+    "location": 0.0,
+    "province_name": 0.0,
+    "property_type": 0.0,
+    "area_sqft": 0.009,
+    "bedrooms": 0.0,
+    "bathrooms": 0.0,
+    "latitude": 0.0,
+    "longitude": 0.0,
+    "date_year": 0.0,
+    "date_month": 0.0,
+    "sale_price_pkr": 0.0
+  },
+  "invalid_coordinate_rows": 0,
+  "asking_price_target": true,
+  "area_conversion": {
+    "marla_sqft": 225,
+    "kanal_marla": 20
+  }
+}

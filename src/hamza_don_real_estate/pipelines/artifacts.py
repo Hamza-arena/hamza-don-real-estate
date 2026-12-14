@@ -26,6 +26,7 @@ def save_model_bundle(
     training_data: str,
     training_data_provenance: str = "synthetic",
     deployment_approved: bool = False,
+    metadata_extra: dict[str, Any] | None = None,
     root: Path = MODEL_ARTIFACTS_DIR,
 ) -> Path:
     """Persist a model bundle under that model's independent version folder."""
@@ -41,8 +42,11 @@ def save_model_bundle(
         raise ValueError("Model feature names must be unique and exclude the target")
     if deployment_approved and training_data_provenance != "verified_real":
         raise ValueError("Only models trained on verified real data can be deployment-approved")
+    reserved = {'model_name','version','feature_names','target_column','training_data','training_data_provenance','deployment_approved','created_at_utc'}
+    if reserved.intersection(metadata_extra or {}):
+        raise ValueError('Extra metadata cannot override reserved fields')
     destination = root / model_name / version
-    destination.mkdir(parents=True, exist_ok=True)
+    destination.mkdir(parents=True, exist_ok=False)
     joblib.dump(model, destination / "model.joblib")
     metadata = {
         "model_name": model_name,
@@ -54,6 +58,8 @@ def save_model_bundle(
         "deployment_approved": deployment_approved,
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
     }
+    if metadata_extra:
+        metadata.update(metadata_extra)
     (destination / "metadata.json").write_text(
         json.dumps(metadata, indent=2), encoding="utf-8"
     )

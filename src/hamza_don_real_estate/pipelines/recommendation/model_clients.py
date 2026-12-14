@@ -11,6 +11,7 @@ import pandas as pd
 
 from hamza_don_real_estate.core.model_registry import load_model
 from hamza_don_real_estate.core.paths import MODEL_ARTIFACTS_DIR
+from hamza_don_real_estate.models.valuation.real_data import canonical_inputs
 
 MODEL_NAMES = ("risk", "valuation", "profit")
 MODEL_TARGETS = {
@@ -42,6 +43,9 @@ class ModelClient:
             raise ModelUnavailable(f"{name} model metadata is missing")
         try:
             metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+            self.output_transform = metadata.get("output_transform", "identity")
+            if self.output_transform not in {"identity", "log1p"}:
+                raise ValueError("Unsupported model output transform")
             self.features = metadata["feature_names"]
             if metadata.get("model_name") != name or metadata.get("version") != version:
                 raise ValueError("Model identity does not match selected path")
@@ -76,6 +80,10 @@ class ModelClient:
         # The listing's asking price is the same feature as sale_price_pkr in the
         # profit training projection; valuation training excludes its target.
         inputs = dict(listing)
+        if self.name == "valuation" and "location" in self.features:
+            inputs = {**inputs, **canonical_inputs(inputs)}
+            if inputs.get("latitude") is None or inputs.get("longitude") is None:
+                raise ValueError("Valuation requires latitude and longitude")
         inputs.setdefault("sale_price_pkr", inputs.get("asking_price_pkr"))
         missing = [feature for feature in self.features if feature not in inputs]
         if missing:
@@ -85,7 +93,11 @@ class ModelClient:
         if len(result) != 1:
             raise ValueError(f"{self.name} model returned an unexpected result count")
         value = result[0]
-        return value.item() if hasattr(value, "item") else value
+        value = value.item() if hasattr(value, "item") else value
+        if self.output_transform == "log1p":
+            import numpy as np
+            value = float(np.expm1(value))
+        return value
 
 
 def load_model_clients(root: Path = MODEL_ARTIFACTS_DIR) -> dict[str, ModelClient]:

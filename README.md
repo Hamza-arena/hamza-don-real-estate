@@ -76,4 +76,25 @@ Example request:
 
 Set `HDRE_LISTINGS_CSV` to a CSV of verified current listings. The empty [listings template](</D:/Hamza Don real estate/data/listings/listings_template.csv>) has the required columns: `property_id`, `city`, `locality`, `property_type`, `asking_price_pkr`, `area_sqft`, `bedrooms`, `bathrooms`, `year_built`, `condition`, `floor`, `parking_spaces`, `distance_to_cbd_km`, `has_gas`, `has_electricity`, `has_water`, `legal_status`, `document_completeness_pct`, `flood_zone`, `crime_index_0_100`, `monthly_rent_pkr`, `annual_maintenance_pkr`, and `annual_property_tax_pkr`. Set `HDRE_RISK_MODEL_VERSION`, `HDRE_VALUATION_MODEL_VERSION`, and `HDRE_PROFIT_MODEL_VERSION` if the selected bundle version is not `v1`.
 
+## Supplied Property.csv listing export
+
+The verified source manifest is `data/incoming/property/source_manifest.json`. In addition to the Kaggle CC0 source, the project stores the Creative Commons Attribution Open Data Pakistan mirror for provenance validation. The mirror is a row-level subset of the supplied export; it is deliberately not appended to training data to prevent duplicate listings.
+
+Five additional Pakistan housing/property datasets are stored under `data/external/pakistan_housing/` and catalogued in its `manifest.json`. They are used as separate sale/rent/context benchmarks. They are not silently merged into the approved sale-price model because their schemas, targets, granularity, and/or explicit license metadata differ.
+
+For regression balancing, `scripts/balance_property_dataset.py` creates `data/incoming/property/property-balanced.csv` by downsampling city × property-type × price-band strata without duplicating listings. The candidate bundle `balanced-real-property-20261215` was trained on 25,901 rows. Its group-holdout R² is 0.737 and MAE is about PKR 8.17M, below the currently approved bundle, so it remains a comparison candidate rather than replacing production automatically.
+
+The separate comparison run (`scripts/compare_valuation_models.py`) selected Random Forest over Extra Trees and Gradient Boosting: holdout R² 0.836, MAE about PKR 8.08M, and 57.0% within ±20% (81.9% within ±40%). The resulting approved champion is `champion-balanced-real-property-20261215`, and the API default now serves that bundle. Karachi sale and Lahore rent benchmarks are independently balanced by `scripts/balance_external_benchmarks.py`; PBS aggregate files remain context tables because they have no individual price target.
+
+The real-data valuation path accepts the supplied ZIP directly; it reads the CSV member, detects the delimiter, filters sale listings, parses PKR and Marla/Kanal area values, drops invalid targets, and records a SHA-256 audit. It predicts listing asking prices, not completed transaction prices. Run from the project root after installing the package:
+
+```powershell
+python scripts/profile_property_dataset.py "C:/Users/HAMZAA/Downloads/Property.csv.zip"
+python -m hamza_don_real_estate.models.valuation.train --input "C:/Users/HAMZAA/Downloads/Property.csv.zip" --version real-property-20261214
+```
+
+Training writes a versioned, unapproved bundle and metrics under `artifacts/`. It reports random holdout, geographic GroupKFold, and (when dates support it) later-time metrics. Imputation and category encoding are fitted inside each training split; identifiers and URLs are never model features. MAPE is reported with its sample count and can be unstable for very small asking prices. The explicit 225 sqft/Marla and 20 Marla/Kanal convention is recorded in metadata and should be reviewed for the source market.
+
+The optional FastAPI service exposes `GET /healthz` and a guarded `POST /predict`. `/predict` returns 503 until a human-approved `verified_real` bundle is selected; no environment flag bypasses that check. Offline drift reports can be generated with `python scripts/monitor_drift.py reference.csv current.csv --output artifacts/reports/drift.json`. `Dockerfile` starts the existing Flask application with a health check; it does not include datasets, secrets, or model artifacts.
+
 All three model bundles must have matching `metadata.json` with `model_name`, `version`, `feature_names`, `training_data_provenance: "verified_real"`, and `deployment_approved: true`. This guard prevents synthetic starter data from being used to make live recommendations. Until verified listings and approved trained bundles exist, the endpoint returns a clear unavailable response instead of inventing property recommendations. The ranker and pipeline are separate, so they can be reused without changing Risk, Valuation, or Profit model code.

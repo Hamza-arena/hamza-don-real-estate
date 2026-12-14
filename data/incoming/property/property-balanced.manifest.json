@@ -1,0 +1,949 @@
+{
+  "input": "data\\incoming\\property\\Property.csv.zip",
+  "output": "data\\incoming\\property\\property-balanced.csv",
+  "source_audit": {
+    "source_file": "D:\\Hamza Don real estate\\data\\incoming\\property\\Property.csv.zip",
+    "source_member": "Property.csv",
+    "source_sha256": "db702031c09af8584176979de53855bfe8107f94502acbf3085defb11e8ffc9b",
+    "delimiter": ";",
+    "original_rows": 191393,
+    "sale_rows": 127018,
+    "excluded_non_sale_rows": 64375,
+    "invalid_target_or_required_rows": 2,
+    "duplicate_identifier_rows_removed": 0,
+    "rows_after_cleaning": 127016,
+    "quarantined_rows": 2,
+    "review_rules": "sale-only rows, strict PKR parsing, Marla/Kanal area parsing, malformed/nonpositive target quarantine",
+    "rule_note": "No invented market-price, room-count, or city-boundary thresholds are applied.",
+    "date_min": "2018-08-05 00:00:00",
+    "date_max": "2019-08-06 00:00:00",
+    "missing_percent": {
+      "city": 0.0,
+      "location": 0.0,
+      "province_name": 0.0,
+      "property_type": 0.0,
+      "area_sqft": 0.009,
+      "bedrooms": 0.0,
+      "bathrooms": 0.0,
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "date_year": 0.0,
+      "date_month": 0.0,
+      "sale_price_pkr": 0.0
+    },
+    "invalid_coordinate_rows": 0,
+    "asking_price_target": true,
+    "area_conversion": {
+      "marla_sqft": 225,
+      "kanal_marla": 20
+    }
+  },
+  "rows_before": 127016,
+  "rows_after": 25901,
+  "max_per_stratum": 800,
+  "strata": [
+    {
+      "city": "faisalabad",
+      "property_type": "apartment",
+      "price_band": "1-5m",
+      "rows_before": 13,
+      "rows_after": 13
+    },
+    {
+      "city": "faisalabad",
+      "property_type": "apartment",
+      "price_band": "5-20m",
+      "rows_before": 4,
+      "rows_after": 4
+    },
+    {
+      "city": "faisalabad",
+      "property_type": "farmhouse",
+      "price_band": "20-100m",
+      "rows_before": 5,
+      "rows_after": 5
+    },
+    {
+      "city": "faisalabad",
+      "property_type": "house",
+      "price_band": "1-5m",
+      "rows_before": 886,
+      "rows_after": 800
+    },
+    {
+      "city": "faisalabad",
+      "property_type": "house",
+      "price_band": "100m-1b",
+      "rows_before": 30,
+      "rows_after": 30
+    },
+    {
+      "city": "faisalabad",
+      "property_type": "house",
+      "price_band": "20-100m",
+      "rows_before": 889,
+      "rows_after": 800
+    },
+    {
+      "city": "faisalabad",
+      "property_type": "house",
+      "price_band": "5-20m",
+      "rows_before": 3355,
+      "rows_after": 800
+    },
+    {
+      "city": "faisalabad",
+      "property_type": "lower portion",
+      "price_band": "5-20m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "faisalabad",
+      "property_type": "penthouse",
+      "price_band": "1-5m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "faisalabad",
+      "property_type": "penthouse",
+      "price_band": "5-20m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "faisalabad",
+      "property_type": "room",
+      "price_band": "1-5m",
+      "rows_before": 3,
+      "rows_after": 3
+    },
+    {
+      "city": "faisalabad",
+      "property_type": "room",
+      "price_band": "5-20m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "faisalabad",
+      "property_type": "upper portion",
+      "price_band": "1-5m",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "faisalabad",
+      "property_type": "upper portion",
+      "price_band": "5-20m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "islamabad",
+      "property_type": "apartment",
+      "price_band": "1-5m",
+      "rows_before": 1512,
+      "rows_after": 800
+    },
+    {
+      "city": "islamabad",
+      "property_type": "apartment",
+      "price_band": "100m-1b",
+      "rows_before": 5,
+      "rows_after": 5
+    },
+    {
+      "city": "islamabad",
+      "property_type": "apartment",
+      "price_band": "20-100m",
+      "rows_before": 408,
+      "rows_after": 408
+    },
+    {
+      "city": "islamabad",
+      "property_type": "apartment",
+      "price_band": "5-20m",
+      "rows_before": 2265,
+      "rows_after": 800
+    },
+    {
+      "city": "islamabad",
+      "property_type": "apartment",
+      "price_band": "<1m",
+      "rows_before": 21,
+      "rows_after": 21
+    },
+    {
+      "city": "islamabad",
+      "property_type": "farmhouse",
+      "price_band": "1-5m",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "islamabad",
+      "property_type": "farmhouse",
+      "price_band": "100m-1b",
+      "rows_before": 56,
+      "rows_after": 56
+    },
+    {
+      "city": "islamabad",
+      "property_type": "farmhouse",
+      "price_band": "20-100m",
+      "rows_before": 139,
+      "rows_after": 139
+    },
+    {
+      "city": "islamabad",
+      "property_type": "farmhouse",
+      "price_band": "5-20m",
+      "rows_before": 20,
+      "rows_after": 20
+    },
+    {
+      "city": "islamabad",
+      "property_type": "house",
+      "price_band": "1-5m",
+      "rows_before": 915,
+      "rows_after": 800
+    },
+    {
+      "city": "islamabad",
+      "property_type": "house",
+      "price_band": "100m-1b",
+      "rows_before": 840,
+      "rows_after": 800
+    },
+    {
+      "city": "islamabad",
+      "property_type": "house",
+      "price_band": "20-100m",
+      "rows_before": 5713,
+      "rows_after": 800
+    },
+    {
+      "city": "islamabad",
+      "property_type": "house",
+      "price_band": "5-20m",
+      "rows_before": 5260,
+      "rows_after": 800
+    },
+    {
+      "city": "islamabad",
+      "property_type": "house",
+      "price_band": "<1m",
+      "rows_before": 16,
+      "rows_after": 16
+    },
+    {
+      "city": "islamabad",
+      "property_type": "lower portion",
+      "price_band": "1-5m",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "islamabad",
+      "property_type": "lower portion",
+      "price_band": "5-20m",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "islamabad",
+      "property_type": "lower portion",
+      "price_band": "<1m",
+      "rows_before": 4,
+      "rows_after": 4
+    },
+    {
+      "city": "islamabad",
+      "property_type": "penthouse",
+      "price_band": "1-5m",
+      "rows_before": 3,
+      "rows_after": 3
+    },
+    {
+      "city": "islamabad",
+      "property_type": "penthouse",
+      "price_band": "100m-1b",
+      "rows_before": 3,
+      "rows_after": 3
+    },
+    {
+      "city": "islamabad",
+      "property_type": "penthouse",
+      "price_band": "20-100m",
+      "rows_before": 8,
+      "rows_after": 8
+    },
+    {
+      "city": "islamabad",
+      "property_type": "penthouse",
+      "price_band": "5-20m",
+      "rows_before": 11,
+      "rows_after": 11
+    },
+    {
+      "city": "islamabad",
+      "property_type": "room",
+      "price_band": "1-5m",
+      "rows_before": 4,
+      "rows_after": 4
+    },
+    {
+      "city": "islamabad",
+      "property_type": "room",
+      "price_band": "20-100m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "islamabad",
+      "property_type": "room",
+      "price_band": "5-20m",
+      "rows_before": 3,
+      "rows_after": 3
+    },
+    {
+      "city": "islamabad",
+      "property_type": "upper portion",
+      "price_band": "1-5m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "islamabad",
+      "property_type": "upper portion",
+      "price_band": "20-100m",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "islamabad",
+      "property_type": "upper portion",
+      "price_band": "5-20m",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "islamabad",
+      "property_type": "upper portion",
+      "price_band": "<1m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "karachi",
+      "property_type": "apartment",
+      "price_band": "1-5m",
+      "rows_before": 5049,
+      "rows_after": 800
+    },
+    {
+      "city": "karachi",
+      "property_type": "apartment",
+      "price_band": "100m-1b",
+      "rows_before": 48,
+      "rows_after": 48
+    },
+    {
+      "city": "karachi",
+      "property_type": "apartment",
+      "price_band": "20-100m",
+      "rows_before": 3027,
+      "rows_after": 800
+    },
+    {
+      "city": "karachi",
+      "property_type": "apartment",
+      "price_band": "5-20m",
+      "rows_before": 12997,
+      "rows_after": 800
+    },
+    {
+      "city": "karachi",
+      "property_type": "apartment",
+      "price_band": "<1m",
+      "rows_before": 158,
+      "rows_after": 158
+    },
+    {
+      "city": "karachi",
+      "property_type": "farmhouse",
+      "price_band": "1-5m",
+      "rows_before": 7,
+      "rows_after": 7
+    },
+    {
+      "city": "karachi",
+      "property_type": "farmhouse",
+      "price_band": "100m-1b",
+      "rows_before": 3,
+      "rows_after": 3
+    },
+    {
+      "city": "karachi",
+      "property_type": "farmhouse",
+      "price_band": "20-100m",
+      "rows_before": 35,
+      "rows_after": 35
+    },
+    {
+      "city": "karachi",
+      "property_type": "farmhouse",
+      "price_band": "5-20m",
+      "rows_before": 14,
+      "rows_after": 14
+    },
+    {
+      "city": "karachi",
+      "property_type": "farmhouse",
+      "price_band": "<1m",
+      "rows_before": 3,
+      "rows_after": 3
+    },
+    {
+      "city": "karachi",
+      "property_type": "house",
+      "price_band": "1-5m",
+      "rows_before": 1258,
+      "rows_after": 800
+    },
+    {
+      "city": "karachi",
+      "property_type": "house",
+      "price_band": "100m-1b",
+      "rows_before": 2312,
+      "rows_after": 800
+    },
+    {
+      "city": "karachi",
+      "property_type": "house",
+      "price_band": "20-100m",
+      "rows_before": 8190,
+      "rows_after": 800
+    },
+    {
+      "city": "karachi",
+      "property_type": "house",
+      "price_band": "5-20m",
+      "rows_before": 9821,
+      "rows_after": 800
+    },
+    {
+      "city": "karachi",
+      "property_type": "house",
+      "price_band": "<1m",
+      "rows_before": 17,
+      "rows_after": 17
+    },
+    {
+      "city": "karachi",
+      "property_type": "house",
+      "price_band": ">1b",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "karachi",
+      "property_type": "lower portion",
+      "price_band": "1-5m",
+      "rows_before": 153,
+      "rows_after": 153
+    },
+    {
+      "city": "karachi",
+      "property_type": "lower portion",
+      "price_band": "20-100m",
+      "rows_before": 164,
+      "rows_after": 164
+    },
+    {
+      "city": "karachi",
+      "property_type": "lower portion",
+      "price_band": "5-20m",
+      "rows_before": 614,
+      "rows_after": 614
+    },
+    {
+      "city": "karachi",
+      "property_type": "lower portion",
+      "price_band": "<1m",
+      "rows_before": 3,
+      "rows_after": 3
+    },
+    {
+      "city": "karachi",
+      "property_type": "penthouse",
+      "price_band": "1-5m",
+      "rows_before": 56,
+      "rows_after": 56
+    },
+    {
+      "city": "karachi",
+      "property_type": "penthouse",
+      "price_band": "100m-1b",
+      "rows_before": 12,
+      "rows_after": 12
+    },
+    {
+      "city": "karachi",
+      "property_type": "penthouse",
+      "price_band": "20-100m",
+      "rows_before": 73,
+      "rows_after": 73
+    },
+    {
+      "city": "karachi",
+      "property_type": "penthouse",
+      "price_band": "5-20m",
+      "rows_before": 107,
+      "rows_after": 107
+    },
+    {
+      "city": "karachi",
+      "property_type": "room",
+      "price_band": "1-5m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "karachi",
+      "property_type": "room",
+      "price_band": "20-100m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "karachi",
+      "property_type": "room",
+      "price_band": "5-20m",
+      "rows_before": 3,
+      "rows_after": 3
+    },
+    {
+      "city": "karachi",
+      "property_type": "upper portion",
+      "price_band": "1-5m",
+      "rows_before": 567,
+      "rows_after": 567
+    },
+    {
+      "city": "karachi",
+      "property_type": "upper portion",
+      "price_band": "100m-1b",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "karachi",
+      "property_type": "upper portion",
+      "price_band": "20-100m",
+      "rows_before": 303,
+      "rows_after": 303
+    },
+    {
+      "city": "karachi",
+      "property_type": "upper portion",
+      "price_band": "5-20m",
+      "rows_before": 1666,
+      "rows_after": 800
+    },
+    {
+      "city": "karachi",
+      "property_type": "upper portion",
+      "price_band": "<1m",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "lahore",
+      "property_type": "apartment",
+      "price_band": "1-5m",
+      "rows_before": 944,
+      "rows_after": 800
+    },
+    {
+      "city": "lahore",
+      "property_type": "apartment",
+      "price_band": "100m-1b",
+      "rows_before": 3,
+      "rows_after": 3
+    },
+    {
+      "city": "lahore",
+      "property_type": "apartment",
+      "price_band": "20-100m",
+      "rows_before": 68,
+      "rows_after": 68
+    },
+    {
+      "city": "lahore",
+      "property_type": "apartment",
+      "price_band": "5-20m",
+      "rows_before": 766,
+      "rows_after": 766
+    },
+    {
+      "city": "lahore",
+      "property_type": "apartment",
+      "price_band": "<1m",
+      "rows_before": 14,
+      "rows_after": 14
+    },
+    {
+      "city": "lahore",
+      "property_type": "farmhouse",
+      "price_band": "1-5m",
+      "rows_before": 10,
+      "rows_after": 10
+    },
+    {
+      "city": "lahore",
+      "property_type": "farmhouse",
+      "price_band": "100m-1b",
+      "rows_before": 38,
+      "rows_after": 38
+    },
+    {
+      "city": "lahore",
+      "property_type": "farmhouse",
+      "price_band": "20-100m",
+      "rows_before": 169,
+      "rows_after": 169
+    },
+    {
+      "city": "lahore",
+      "property_type": "farmhouse",
+      "price_band": "5-20m",
+      "rows_before": 62,
+      "rows_after": 62
+    },
+    {
+      "city": "lahore",
+      "property_type": "farmhouse",
+      "price_band": "<1m",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "lahore",
+      "property_type": "house",
+      "price_band": "1-5m",
+      "rows_before": 3188,
+      "rows_after": 800
+    },
+    {
+      "city": "lahore",
+      "property_type": "house",
+      "price_band": "100m-1b",
+      "rows_before": 1000,
+      "rows_after": 800
+    },
+    {
+      "city": "lahore",
+      "property_type": "house",
+      "price_band": "20-100m",
+      "rows_before": 17409,
+      "rows_after": 800
+    },
+    {
+      "city": "lahore",
+      "property_type": "house",
+      "price_band": "5-20m",
+      "rows_before": 21329,
+      "rows_after": 800
+    },
+    {
+      "city": "lahore",
+      "property_type": "house",
+      "price_band": "<1m",
+      "rows_before": 45,
+      "rows_after": 45
+    },
+    {
+      "city": "lahore",
+      "property_type": "house",
+      "price_band": ">1b",
+      "rows_before": 6,
+      "rows_after": 6
+    },
+    {
+      "city": "lahore",
+      "property_type": "lower portion",
+      "price_band": "1-5m",
+      "rows_before": 46,
+      "rows_after": 46
+    },
+    {
+      "city": "lahore",
+      "property_type": "lower portion",
+      "price_band": "20-100m",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "lahore",
+      "property_type": "lower portion",
+      "price_band": "5-20m",
+      "rows_before": 8,
+      "rows_after": 8
+    },
+    {
+      "city": "lahore",
+      "property_type": "lower portion",
+      "price_band": "<1m",
+      "rows_before": 8,
+      "rows_after": 8
+    },
+    {
+      "city": "lahore",
+      "property_type": "penthouse",
+      "price_band": "1-5m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "lahore",
+      "property_type": "penthouse",
+      "price_band": "20-100m",
+      "rows_before": 6,
+      "rows_after": 6
+    },
+    {
+      "city": "lahore",
+      "property_type": "penthouse",
+      "price_band": "5-20m",
+      "rows_before": 5,
+      "rows_after": 5
+    },
+    {
+      "city": "lahore",
+      "property_type": "room",
+      "price_band": "1-5m",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "lahore",
+      "property_type": "room",
+      "price_band": "20-100m",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "lahore",
+      "property_type": "room",
+      "price_band": "5-20m",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "lahore",
+      "property_type": "room",
+      "price_band": "<1m",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "lahore",
+      "property_type": "upper portion",
+      "price_band": "1-5m",
+      "rows_before": 56,
+      "rows_after": 56
+    },
+    {
+      "city": "lahore",
+      "property_type": "upper portion",
+      "price_band": "5-20m",
+      "rows_before": 13,
+      "rows_after": 13
+    },
+    {
+      "city": "lahore",
+      "property_type": "upper portion",
+      "price_band": "<1m",
+      "rows_before": 12,
+      "rows_after": 12
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "apartment",
+      "price_band": "1-5m",
+      "rows_before": 691,
+      "rows_after": 691
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "apartment",
+      "price_band": "100m-1b",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "apartment",
+      "price_band": "20-100m",
+      "rows_before": 9,
+      "rows_after": 9
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "apartment",
+      "price_band": "5-20m",
+      "rows_before": 591,
+      "rows_after": 591
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "apartment",
+      "price_band": "<1m",
+      "rows_before": 16,
+      "rows_after": 16
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "farmhouse",
+      "price_band": "1-5m",
+      "rows_before": 13,
+      "rows_after": 13
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "farmhouse",
+      "price_band": "100m-1b",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "farmhouse",
+      "price_band": "20-100m",
+      "rows_before": 21,
+      "rows_after": 21
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "farmhouse",
+      "price_band": "5-20m",
+      "rows_before": 25,
+      "rows_after": 25
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "farmhouse",
+      "price_band": "<1m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "house",
+      "price_band": "1-5m",
+      "rows_before": 1788,
+      "rows_after": 800
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "house",
+      "price_band": "100m-1b",
+      "rows_before": 28,
+      "rows_after": 28
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "house",
+      "price_band": "20-100m",
+      "rows_before": 3056,
+      "rows_after": 800
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "house",
+      "price_band": "5-20m",
+      "rows_before": 6446,
+      "rows_after": 800
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "house",
+      "price_band": "<1m",
+      "rows_before": 9,
+      "rows_after": 9
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "lower portion",
+      "price_band": "1-5m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "lower portion",
+      "price_band": "20-100m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "lower portion",
+      "price_band": "<1m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "penthouse",
+      "price_band": "1-5m",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "penthouse",
+      "price_band": "20-100m",
+      "rows_before": 2,
+      "rows_after": 2
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "penthouse",
+      "price_band": "5-20m",
+      "rows_before": 4,
+      "rows_after": 4
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "upper portion",
+      "price_band": "1-5m",
+      "rows_before": 4,
+      "rows_after": 4
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "upper portion",
+      "price_band": "20-100m",
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "upper portion",
+      "price_band": "5-20m",
+      "rows_before": 4,
+      "rows_after": 4
+    },
+    {
+      "city": "rawalpindi",
+      "property_type": "upper portion",
+      "price_band": "<1m",
+      "rows_before": 2,
+      "rows_after": 2
+    }
+  ]
+}

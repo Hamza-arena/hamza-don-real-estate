@@ -1,0 +1,52 @@
+{
+  "purpose": "additional Pakistan housing/property datasets downloaded for profiling and external validation",
+  "source_portal": "https://opendata.com.pk/",
+  "license_policy": "The portal pages identify the publishers and sources, but these resource records do not provide an explicit machine-readable license. Files are retained for research/profiling and are not merged into the approved price model until usage terms are confirmed.",
+  "datasets": [
+    {
+      "name": "Karachi, Pakistan Property Prices 2023",
+      "publisher": "FAIQ ALI / Friends of Open Data Pakistan",
+      "reference": "https://opendata.com.pk/dataset/karachi-pakistan-property-prices-2023",
+      "file": "karachi-pakistan-property-prices-2023.csv",
+      "rows": 8414,
+      "sha256": "db0aa2e58597d7ae35aed2cce6e25a74c5c0ea40eb0670cac5ceb0a5fcb7bff1",
+      "use": "external 2023 asking-price benchmark; not merged because it lacks model latitude/longitude and has different fields"
+    },
+    {
+      "name": "Lahore Property Rents 2022",
+      "publisher": "SHER AFGUN METLA / Friends of Open Data Pakistan",
+      "reference": "https://opendata.com.pk/dataset/lahore-property-rents-2022",
+      "file": "lahore-property-rents-2022.csv",
+      "rows": 20510,
+      "sha256": "6aea96233d7e49347ab06a745cad5a34743cc96d807f5dfb64a3a3a728982cff",
+      "use": "rental-market benchmark only; not a sale-price target"
+    },
+    {
+      "name": "Key Indicators of Housing in Pakistan",
+      "publisher": "Pakistan Bureau of Statistics",
+      "reference": "https://opendata.com.pk/dataset/key-indicators-of-housing-in-pakistan",
+      "file": "key-indicators-of-housing-in-pakistan.csv",
+      "rows": 6,
+      "sha256": "cf7fd87127c2020043bdda2e3fd55f179416bca32fa3d25769a8468de9fdae5b",
+      "use": "national housing-context reference; not row-level property training data"
+    },
+    {
+      "name": "Number of housing units by rooms, area and districts, Punjab Census 2017",
+      "publisher": "Pakistan Bureau of Statistics",
+      "reference": "https://opendata.com.pk/dataset/number-of-housing-units-by-number-of-rooms-area-and-districts-punjab-census-2017",
+      "file": "number-of-housing-units-by-number-of-rooms-area-and-districts-punjab-census-2017.csv",
+      "rows": 135,
+      "sha256": "cc9215a83fa61b7fb3006aa2f442f1585dae31ad891a78b0b5498454dcdd8a07",
+      "use": "district housing-composition context; not row-level property training data"
+    },
+    {
+      "name": "Percentage distribution of housing units by tenure, Punjab Census 2017",
+      "publisher": "Pakistan Bureau of Statistics",
+      "reference": "https://opendata.com.pk/dataset/percentage-distribution-of-housing-units-by-tenure-area-and-districts-punjab-census-2017",
+      "file": "percentage-distribution-of-housing-units-by-tenure-area-and-districts-punjab-census-2017.csv",
+      "rows": 45,
+      "sha256": "6760a2a3156ea956915608e524e15112079dd614f577c94a846034206fb0a396",
+      "use": "district tenure context; not row-level property training data"
+    }
+  ]
+}

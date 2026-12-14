@@ -1,0 +1,7 @@
+model:
+  name: risk
+  target: risk_level
+data:
+  train_file: data/risk/risk_train.csv
+artifacts:
+  directory: artifacts/models/risk

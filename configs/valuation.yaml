@@ -1,0 +1,7 @@
+model:
+  name: valuation
+  target: sale_price_pkr
+data:
+  train_file: data/valuation/valuation_train.csv
+artifacts:
+  directory: artifacts/models/valuation

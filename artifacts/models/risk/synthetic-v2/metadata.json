@@ -1,0 +1,24 @@
+{
+  "model_name": "risk",
+  "version": "synthetic-v2",
+  "feature_names": [
+    "city",
+    "locality",
+    "property_type",
+    "area_sqft",
+    "year_built",
+    "condition",
+    "legal_status",
+    "document_completeness_pct",
+    "flood_zone",
+    "crime_index_0_100",
+    "has_gas",
+    "has_electricity",
+    "has_water"
+  ],
+  "target_column": "risk_level",
+  "training_data": "data\\risk\\risk_train.csv",
+  "training_data_provenance": "synthetic",
+  "deployment_approved": false,
+  "created_at_utc": "2026-12-14T15:10:25.038693+00:00"
+}

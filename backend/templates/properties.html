@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Property listings · Hamza Don Real Estate{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">Inventory</p><h1>Property listings</h1><p class="muted">Create, view, update, and delete listing records.</p></div><a class="button primary" href="{{ url_for('web.property_create') }}">Add property</a></section>
+<form method="get" class="filter-bar"><label for="q">Search titles</label><input id="q" name="q" value="{{ search_text }}" placeholder="Search property title"><button class="button secondary" type="submit">Search</button></form>
+{% if properties %}<div class="property-grid">
+  {% for item in properties %}<article class="property-card">
+    <p class="eyebrow">{{ item.property_type.name|title }} · {{ item.status.name|title }}</p>
+    <h2><a href="{{ url_for('web.property_detail', property_id=item.id) }}">{{ item.title }}</a></h2>
+    <p class="muted">{{ item.neighborhood.name }}, {{ item.city.name }}</p>
+    <p class="price">PKR {{ "{:,.0f}".format(item.asking_price_pkr) }}</p>
+    <p class="muted small">{{ "{:,.0f}".format(item.area_sqft) }} sq ft · {{ item.bedrooms }} bed · {{ item.bathrooms }} bath</p>
+    <a class="text-link" href="{{ url_for('web.property_detail', property_id=item.id) }}">View listing →</a>
+  </article>{% endfor %}
+</div>{% else %}<div class="empty"><h2>No listings yet</h2><p>Add a property record to start building the local inventory.</p><a class="button secondary" href="{{ url_for('web.property_create') }}">Add a property</a></div>{% endif %}
+{% endblock %}

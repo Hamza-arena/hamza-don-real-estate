@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b4739">
+    <title>Agent Sign In | Hamza Don Real Estate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css"><link rel="stylesheet" href="agent.css">
+    <script src="agent-login.js" defer></script>
+  </head>
+  <body class="agent-login-body">
+    <main class="login-frame agent-login-frame">
+      <div class="browser-bar" aria-hidden="true"><div class="window-dots"><i></i><i></i><i></i></div><span class="address-pill"><b>⌑</b> hamzadonrealestate.pk/agent</span><span class="browser-tools">＋　▢</span></div>
+      <div class="login-layout">
+        <section class="form-side" aria-labelledby="agent-login-title">
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span>H</span><i>D</i></span><span class="brand-copy"><strong>Hamza Don <em>Real Estate</em></strong><small>AGENT WORKSPACE</small></span></a>
+          <form class="login-form" id="agent-login-form" novalidate>
+            <div class="form-heading"><span class="agent-login-tag">AGENT PORTAL</span><h1 id="agent-login-title">Sign in to your workspace</h1><p>Manage your listings, client inquiries and viewings.</p></div>
+            <label for="agent-email">Work email</label><input id="agent-email" name="email" type="email" autocomplete="username" placeholder="agent@example.com" required>
+            <label for="agent-password">Password</label><div class="password-field"><input id="agent-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" minlength="10" required><button type="button" id="agent-toggle-password" aria-label="Show password">◉</button></div>
+            <button class="submit-button" type="submit">Sign in as agent <span>→</span></button><p class="form-message" id="agent-login-message" role="status" aria-live="polite"></p>
+            <p class="auth-note">Agent accounts must be created by the project administrator. Sign-in is checked by the Flask backend.</p>
+            <p class="dashboard-previews"><a href="agent-dashboard.html">Back to agent dashboard preview</a><span>·</span><a href="login.html">User sign-in</a></p>
+          </form>
+          <a class="back-home" href="index.html">← <span>Back to home</span></a>
+        </section>
+        <aside class="agent-login-showcase"><img src="assets/villa-dha.webp" alt="Contemporary sample property"><div><span>AGENT WORKSPACE</span><h2>One place for listings, clients and deals.</h2><p>Sign in to save agent work to the project database.</p><b>Protected agent access</b></div></aside>
+      </div>
+    </main>
+  </body>
+</html>

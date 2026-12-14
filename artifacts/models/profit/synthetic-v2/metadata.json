@@ -1,0 +1,28 @@
+{
+  "model_name": "profit",
+  "version": "synthetic-v2",
+  "feature_names": [
+    "city",
+    "locality",
+    "property_type",
+    "area_sqft",
+    "bedrooms",
+    "bathrooms",
+    "year_built",
+    "condition",
+    "distance_to_cbd_km",
+    "parking_spaces",
+    "legal_status",
+    "document_completeness_pct",
+    "flood_zone",
+    "sale_price_pkr",
+    "monthly_rent_pkr",
+    "annual_maintenance_pkr",
+    "annual_property_tax_pkr"
+  ],
+  "target_column": "net_roi_3yr_pct",
+  "training_data": "data\\profit\\profit_train.csv",
+  "training_data_provenance": "synthetic",
+  "deployment_approved": false,
+  "created_at_utc": "2026-12-14T15:10:59.925550+00:00"
+}

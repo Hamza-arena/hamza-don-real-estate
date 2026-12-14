@@ -1,0 +1,6 @@
+app:
+  name: Hamza Don Real Estate
+  environment: development
+
+artifacts:
+  model_store: artifacts/models

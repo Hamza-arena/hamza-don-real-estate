@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Recommendations · Hamza Don Real Estate{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">Risk · Valuation · Profit</p><h1>Property recommendations</h1><p class="muted">Each ranked result needs a valid prediction from all three model bundles.</p></div></section>
+<section class="home-grid">
+  <div class="panel search-panel"><h2>Update your search</h2>
+    <form method="post" novalidate>{{ form.hidden_tag() }}
+      <div class="form-grid">
+        {% for field in [form.query_text, form.city, form.property_type, form.min_price_pkr, form.max_price_pkr, form.min_bedrooms, form.goal] %}
+          <div class="field {% if field.name == 'query_text' %}full{% endif %}">{{ field.label }}{{ field() }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+        {% endfor %}
+      </div>{{ form.submit(class_="button primary") }}
+    </form>
+  </div>
+  <div class="recommendation-results">
+    {% if service_error %}<div class="notice error"><h2>Recommendations unavailable</h2><p>{{ service_error }}</p><p class="small">Configure a verified listings CSV and all three approved model bundles, then retry.</p></div>
+    {% elif result %}
+      <div class="notice success"><h2>{{ result.answer }}</h2><p>{{ result.evaluated_count }} scored · {{ result.skipped_count }} skipped</p></div>
+      {% for item in result.recommendations %}<article class="property-card result-card"><div class="result-title"><div><p class="eyebrow">{{ item.property_type|title }} · {{ item.predicted_risk_level|title }} risk</p><h2>{{ item.locality }}, {{ item.city }}</h2><p class="muted small">Listing {{ item.property_id }}</p></div><span class="score">{{ item.score }} / 100</span></div><p class="price">PKR {{ "{:,.0f}".format(item.asking_price_pkr) }}</p><div class="detail-stats"><div><span>Predicted valuation</span><strong>PKR {{ "{:,.0f}".format(item.predicted_valuation_pkr) }}</strong></div><div><span>3-year net return</span><strong>{{ item.predicted_roi_3yr_pct }}%</strong></div></div><ul class="reason-list">{% for reason in item.reasons %}<li>{{ reason }}</li>{% endfor %}</ul></article>{% else %}<div class="empty"><h2>No matching listings</h2><p>Try another area or widen your budget.</p></div>{% endfor %}
+      <p class="muted small">{{ result.disclaimer }}</p>
+    {% else %}<div class="empty"><h2>Search to see a ranked shortlist</h2><p>Results are built from listing data and three specialist model predictions.</p></div>{% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Super Admin Sign In | Hamza Don Real Estate{% endblock %}
+{% block content %}
+<style>
+  .superadmin-wrap{max-width:1020px;margin:42px auto;display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid #dfe9e4;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px #0b3c2b14}
+  .superadmin-info{padding:48px;background:linear-gradient(145deg,#073d31,#0c694d);color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:440px}
+  .superadmin-logo{font-weight:800;font-size:20px;letter-spacing:-.04em}.superadmin-logo span{color:#eac36f}.superadmin-info h1{font:700 42px/1.08 Georgia,serif;margin:0 0 16px}.superadmin-info p{color:#d2e6dd;line-height:1.7;max-width:370px}.superadmin-tag{font-size:11px;letter-spacing:.14em;color:#eac36f;font-weight:800}
+  .superadmin-form{padding:48px;display:flex;flex-direction:column;justify-content:center}.superadmin-form h2{font-size:25px;color:#14372c;margin:0 0 7px}.superadmin-form>p{font-size:13px;color:#728079;margin:0 0 25px}.superadmin-form label{font-size:12px;font-weight:700;color:#344a41;margin:15px 0 7px}.superadmin-form input{box-sizing:border-box;width:100%;padding:13px 14px;border:1px solid #d8e4de;border-radius:10px;font:inherit}.superadmin-form input:focus{outline:2px solid #a7d5bf;border-color:#22835d}.superadmin-submit{margin-top:22px;padding:13px;border:0;border-radius:10px;background:#0b6448;color:white;font-weight:800;font-size:14px;cursor:pointer}.superadmin-submit:hover{background:#084c38}.superadmin-hint{margin-top:18px;background:#f1f7f3;border-radius:10px;padding:12px;color:#65766d;font-size:12px;line-height:1.55}.superadmin-error{color:#a32d38;font-size:12px;margin-top:5px}
+  @media(max-width:720px){.superadmin-wrap{grid-template-columns:1fr;margin:20px 0}.superadmin-info{min-height:230px;padding:28px}.superadmin-info h1{font-size:34px}.superadmin-form{padding:30px}}
+</style>
+<section class="superadmin-wrap" aria-label="Super admin sign-in">
+  <div class="superadmin-info"><div class="superadmin-logo">Hamza Don <span>Real Estate</span></div><div><div class="superadmin-tag">SUPER ADMIN ACCESS</div><h1>Manage the platform with confidence.</h1><p>Sign in to the protected database administration workspace. Access is limited to active super-admin accounts.</p></div><small>Private administrator workspace</small></div>
+  <form class="superadmin-form" method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <h2>Welcome back</h2><p>Use your super-admin email and password to continue.</p>
+    <label for="{{ form.email.id }}">Super admin email</label>{{ form.email(autocomplete="username", placeholder="admin@example.com", required=true) }}{% for error in form.email.errors %}<small class="superadmin-error">{{ error }}</small>{% endfor %}
+    <label for="{{ form.password.id }}">Password</label>{{ form.password(autocomplete="current-password", placeholder="Enter your password", required=true) }}{% for error in form.password.errors %}<small class="superadmin-error">{{ error }}</small>{% endfor %}
+    {{ form.submit(class_="superadmin-submit", value="Sign in to admin workspace") }}
+    <div class="superadmin-hint">Super-admin accounts are created by the project owner with the Flask <code>create-super-admin</code> command. This login does not accept agent or regular user accounts.</div>
+  </form>
+</section>
+{% endblock %}

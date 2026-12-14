@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f8f6">
+    <title>Agent Workspace | Hamza Don Real Estate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="dashboard.js" defer></script>
+    <script src="agent-app.js" defer></script>
+  </head>
+  <body data-agent-page="dashboard" data-dashboard="agent">
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="dash-brand" href="index.html"><span class="dash-mark">H<i>D</i></span><span><strong>Hamza Don <em>Real Estate</em></strong><small>AGENT WORKSPACE</small></span></a>
+        <p class="sidebar-label">AGENT TOOLS</p>
+        <nav class="side-nav" aria-label="Agent workspace navigation">
+          <a class="side-link active" href="agent-dashboard.html"><span>▦</span> Overview</a>
+          <a class="side-link" href="agent-listings.html"><span>⌂</span> My Listings <b class="nav-count" data-agent-count="listings">0</b></a>
+          <a class="side-link" href="agent-leads.html"><span>♙</span> Leads &amp; Inquiries <b class="nav-count alert-count" data-agent-count="inquiries">0</b></a>
+          <a class="side-link" href="agent-viewings.html"><span>▣</span> Viewings</a>
+          <a class="side-link" href="agent-deals.html"><span>⇄</span> Offers &amp; Deals</a>
+          <a class="side-link" href="agent-ai-tools.html"><span>✦</span> AI Property Tools</a>
+          <a class="side-link" href="agent-ai-tools.html#reports"><span>▥</span> Reports &amp; Insights</a>
+        </nav>
+        <p class="sidebar-label sidebar-label-gap">ACCOUNT</p>
+        <nav class="side-nav" aria-label="Agent account navigation">
+          <a class="side-link" href="#profile"><span>♙</span> Agent Profile</a>
+          <a class="side-link" href="#profile"><span>⚙</span> Settings</a>
+          <a class="side-link" href="agent-login.html" data-agent-logout><span>↪</span> Sign out</a>
+        </nav>
+        <div class="sidebar-promo agent-promo"><span>LISTING WORKSPACE</span><strong>Keep every<br>property on track.</strong><a href="#inventory">Manage listings <b>→</b></a></div>
+        <div class="sidebar-footer"><span class="demo-dot"></span> Agent demo <small>Sample CRM data</small></div>
+      </aside>
+
+      <main class="dashboard-main" id="overview">
+        <header class="dash-topbar">
+          <button class="sidebar-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+          <label class="global-search"><span>⌕</span><input type="search" placeholder="Search listings, clients, or leads..." aria-label="Search agent workspace"><kbd>⌘ K</kbd></label>
+          <div class="topbar-actions"><button class="notification-button" type="button" aria-label="Notifications">♧<i>5</i></button><span class="topbar-divider"></span><div class="account-chip" id="profile"><span class="profile-avatar agent-avatar">HD</span><span><strong class="agent-name-slot">Hamza Don</strong><small class="agent-agency-slot">Property agent · Demo</small></span><button type="button" aria-label="Account menu">⌄</button></div></div>
+        </header>
+
+        <section class="welcome-row"><div><p class="eyebrow">AGENT WORKSPACE · MONDAY</p><h1>Good morning, <span id="agent-name">Agent</span> <span>✦</span></h1><p>Your listings, inquiries and upcoming property activity at a glance.</p></div><a class="button button-dark" href="agent-listings.html#new-listing"><span>＋</span> Add a listing</a></section>
+
+        <section class="agent-hero" aria-label="Agent workspace overview">
+          <img src="assets/lahore-landmark-hero.webp" alt="Lahore landmark at sunset">
+          <div class="agent-hero-shade"></div>
+          <div class="agent-hero-copy"><span class="hero-kicker">YOUR PROPERTY BUSINESS, ORGANIZED</span><h2>More clarity for<br>every client conversation.</h2><p>Track listings, follow up on leads and review property signals in one workspace.</p><a class="button button-light" href="agent-ai-tools.html">Open AI property tools <span>→</span></a></div>
+          <div class="agent-status-card"><span class="status-pulse"></span><span><small>MODEL WORKSPACE</small><strong id="agent-workspace-status">Connect to load workspace</strong><em id="agent-agency">Agent account required</em></span></div>
+        </section>
+
+        <section class="metric-row agent-metrics" aria-label="Agent activity summary">
+          <article class="metric-card"><span class="metric-icon mint">⌂</span><div><small>Active listings</small><strong data-count-value="listings">—</strong><em>Owned agent listings</em></div><span class="metric-trend">⌂</span></article>
+          <article class="metric-card"><span class="metric-icon blue">♙</span><div><small>Open inquiries</small><strong data-count-value="inquiries">—</strong><em>For your listings</em></div><span class="metric-trend">✉</span></article>
+          <article class="metric-card"><span class="metric-icon gold">▣</span><div><small>Upcoming viewings</small><strong data-count-value="viewings">—</strong><em>Requested or confirmed</em></div><span class="metric-trend">▣</span></article>
+          <article class="metric-card"><span class="metric-icon lavender">⇄</span><div><small>Pending offers</small><strong data-count-value="offers">—</strong><em>Pending or countered</em></div><span class="metric-trend">⇄</span></article>
+        </section>
+
+        <section class="agent-content-grid">
+          <article class="panel performance-panel" id="reports">
+            <div class="panel-heading"><div><h2>Listing performance</h2><p>Views and inquiries · last 6 months <span class="sample-label">SAMPLE</span></p></div><button class="select-button" type="button">Last 6 months ⌄</button></div>
+            <div class="chart-legend"><span><i class="legend-green"></i> Listing views</span><span><i class="legend-mint"></i> Inquiries</span></div>
+            <div class="activity-chart"><div class="chart-y-labels"><span>500</span><span>350</span><span>200</span><span>0</span></div><svg viewBox="0 0 640 210" role="img" aria-label="Sample listing views and inquiry trend"><defs><linearGradient id="agentChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#16875d" stop-opacity=".20"/><stop offset="1" stop-color="#16875d" stop-opacity="0"/></linearGradient></defs><path class="chart-gridline" d="M0 20H640M0 75H640M0 130H640M0 185H640"/><path class="chart-area" d="M0 145 L106 102 L213 118 L320 64 L426 84 L533 39 L640 58 L640 185 L0 185Z"/><path class="chart-path" d="M0 145 L106 102 L213 118 L320 64 L426 84 L533 39 L640 58"/><path class="chart-path chart-path-light" d="M0 166 L106 150 L213 156 L320 131 L426 143 L533 117 L640 129"/><g class="chart-points"><circle cx="0" cy="145" r="5"/><circle cx="106" cy="102" r="5"/><circle cx="213" cy="118" r="5"/><circle cx="320" cy="64" r="5"/><circle cx="426" cy="84" r="5"/><circle cx="533" cy="39" r="5"/><circle cx="640" cy="58" r="5"/></g></svg><div class="chart-x-labels"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>
+          </article>
+
+          <article class="panel pipeline-panel" id="offers">
+            <div class="panel-heading"><div><h2>Deal pipeline</h2><p>Sample transaction stages</p></div><a class="small-link" href="#viewings">View workflow →</a></div>
+            <div class="pipeline-total"><strong>PKR 186.5M</strong><span>Sample asking value in progress</span></div>
+            <div class="pipeline-bar" aria-label="Offers 3, negotiation 2, viewing 4"><i class="pipe-offer"></i><i class="pipe-negotiate"></i><i class="pipe-viewing"></i><i class="pipe-new"></i></div>
+            <div class="pipeline-legend"><span><i class="pipe-offer"></i> Offer <b>3</b></span><span><i class="pipe-negotiate"></i> Negotiation <b>2</b></span><span><i class="pipe-viewing"></i> Viewing <b>4</b></span><span><i class="pipe-new"></i> New lead <b>5</b></span></div>
+            <p class="pipeline-note">Stages mirror the project’s inquiry, viewing, offer and transaction records.</p>
+          </article>
+
+          <article class="panel inventory-panel" id="inventory">
+            <div class="panel-heading"><div><h2>My listings</h2><p>Recent inventory and listing status</p></div><a class="small-link" href="#inventory">Manage all →</a></div>
+            <div class="inventory-list" id="agent-listings-preview">
+              <div class="inventory-row"><img src="assets/villa-dha.webp" alt="Sample DHA Lahore home"><span><strong>Contemporary House · DHA Phase 6</strong><small>Lahore · Updated 2 days ago</small></span><b class="listing-status published">Published</b><strong class="inventory-price">PKR 85M</strong></div>
+              <div class="inventory-row"><img src="assets/apartment-gulberg.webp" alt="Sample Gulberg apartment"><span><strong>Modern Apartment · Gulberg</strong><small>Lahore · Updated 4 days ago</small></span><b class="listing-status published">Published</b><strong class="inventory-price">PKR 42M</strong></div>
+              <div class="inventory-row"><img src="assets/family-bahria.webp" alt="Sample Bahria Town family house"><span><strong>Family Home · Bahria Town</strong><small>Lahore · Draft listing</small></span><b class="listing-status draft">Draft</b><strong class="inventory-price">PKR 68M</strong></div>
+            </div>
+          </article>
+
+          <article class="panel leads-panel" id="leads">
+            <div class="panel-heading"><div><h2>New inquiries</h2><p>Sample client follow-ups</p></div><a class="small-link" href="#leads">Open inbox →</a></div>
+            <div id="agent-inquiries-preview"><div class="lead-row"><span class="lead-avatar lead-one">FA</span><span><strong>Sample inquiry</strong><small>Connect to load inquiries assigned to you.</small></span><b class="lead-priority">Demo</b><button type="button" aria-label="Open inquiries" onclick="location.href='agent-leads.html'">→</button></div></div>
+          </article>
+
+          <article class="panel viewings-panel" id="viewings">
+            <div class="panel-heading"><div><h2>Upcoming viewings</h2><p>Next scheduled client visits</p></div><span class="panel-icon">▣</span></div>
+            <div id="agent-viewings-preview"><div class="viewing-row"><span class="calendar-icon"><b>—</b><small>DATE</small></span><span><strong>No workspace data loaded</strong><small>Sign in to view your schedule.</small></span><b class="viewing-pending">Connect</b></div></div>
+          </article>
+
+          <article class="panel ai-panel" id="ai-tools">
+            <div class="panel-heading"><div><h2>AI property tools</h2><p>Separate specialists in the project pipeline</p></div><span class="model-badge">DEMO ONLY</span></div>
+            <div class="model-tool-grid">
+              <div class="model-tool"><span class="model-tool-icon">▥</span><span><strong>Valuation</strong><small>Price estimate model</small></span><b>Synthetic-v2</b></div>
+              <div class="model-tool"><span class="model-tool-icon risk-icon">⬟</span><span><strong>Risk review</strong><small>Property risk classifier</small></span><b>Synthetic-v2</b></div>
+              <div class="model-tool"><span class="model-tool-icon profit-icon">↗</span><span><strong>Profit projection</strong><small>Three-year ROI model</small></span><b>Synthetic-v2</b></div>
+              <div class="model-tool"><span class="model-tool-icon recommend-icon">✦</span><span><strong>Recommendations</strong><small>Combines all three models</small></span><b>Demo pipeline</b></div>
+            </div>
+            <div class="model-disclaimer"><span>ⓘ</span> Synthetic models are development-only. Sign in and open AI Tools to run the opt-in sandbox pipeline.</div>
+          </article>
+        </section>
+
+        <footer class="dashboard-disclaimer"><span>ⓘ</span> Listings, inquiries, viewings, offers and KPI counts load from your agent account. Charts and deal stage visuals marked SAMPLE are illustrative only.</footer>
+      </main>
+    </div>
+  </body>
+</html>

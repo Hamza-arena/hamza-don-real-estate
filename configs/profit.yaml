@@ -1,0 +1,7 @@
+model:
+  name: profit
+  target: net_roi_3yr_pct
+data:
+  train_file: data/profit/profit_train.csv
+artifacts:
+  directory: artifacts/models/profit

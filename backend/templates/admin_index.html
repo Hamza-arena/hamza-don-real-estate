@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Database Workspace | Hamza Don Real Estate{% endblock %}
+{% block body_class %}admin-database-page{% endblock %}
+{% block head_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='admin-database.css') }}">{% endblock %}
+{% block content %}
+<div class="database-shell">
+  <aside class="database-sidebar">
+    <a class="database-brand" href="{{ url_for('web.home') }}"><span>HD</span><b>Hamza Don <em>Real Estate</em><small>ADMIN PORTAL</small></b></a>
+    <p class="database-nav-label">WORKSPACE</p>
+    <a class="database-nav-link" href="{{ url_for('web.home') }}"><span>OV</span> Platform Overview</a>
+    <a class="database-nav-link active" href="{{ url_for('admin.index') }}"><span>DB</span> Database Records</a>
+    <p class="database-nav-label">CORE RECORDS</p>
+    {% for entity in entities if entity.key in ['users', 'agent_profiles', 'properties', 'listings', 'cities'] %}
+      <a class="database-nav-link" href="{{ url_for('admin.list_records', model_key=entity.key) }}"><span>{{ entity.label[:2]|upper }}</span> {{ entity.label }}</a>
+    {% endfor %}
+    <form class="database-signout" method="post" action="{{ url_for('admin.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit"><span>↪</span> Sign out</button></form>
+  </aside>
+
+  <main class="database-main">
+    <header class="database-topbar"><div><span>Admin</span><b>/</b><strong>Database Records</strong></div><span class="database-admin-pill">SA &nbsp; Super Admin</span></header>
+    <section class="database-content">
+      <div class="database-heading"><div><p class="database-eyebrow">DATA &amp; RECORDS</p><h1>Database Workspace</h1><p>Manage the property platform's core records and model outputs.</p></div><a class="database-button" href="{{ url_for('web.home') }}">Back to overview <span>→</span></a></div>
+
+      <div class="database-stats">
+        <article><span>Schema tables</span><strong>{{ entities|length }}</strong><small>Available to super admin</small></article>
+        <article><span>Populated tables</span><strong>{{ populated_tables }}</strong><small>Tables with saved records</small></article>
+        <article><span>Total records</span><strong>{{ total_records }}</strong><small>Across the current schema</small></article>
+      </div>
+
+      <section class="database-section"><div class="database-section-heading"><div><p class="database-eyebrow">QUICK ACCESS</p><h2>Core platform data</h2></div><span>Most used records</span></div>
+        <div class="database-core-grid">
+          {% for entity in entities if entity.core %}
+          <a class="database-core-card" href="{{ url_for('admin.list_records', model_key=entity.key) }}"><span class="database-card-icon">{{ entity.label[:2]|upper }}</span><span class="database-card-copy"><small>{{ entity.count }} records</small><strong>{{ entity.label }}</strong><em>Open records <b>→</b></em></span></a>
+          {% endfor %}
+        </div>
+      </section>
+
+      <details class="database-directory">
+        <summary><span><p class="database-eyebrow">FULL SCHEMA</p><strong>All database tables</strong><small>Search for additional platform and supporting records.</small></span><b class="directory-toggle">+</b></summary>
+        <div class="directory-tools"><label><span>⌕</span><input id="database-search" type="search" placeholder="Find a table..." aria-label="Search database tables"></label><div class="directory-filters"><button class="selected" type="button" data-filter="all">All {{ entities|length }}</button><button type="button" data-filter="populated">Populated</button><button type="button" data-filter="models">AI &amp; ML</button></div></div>
+        <div class="database-directory-grid" id="database-directory-grid">
+          {% for entity in entities %}
+          <a class="database-table-card" data-key="{{ entity.key }}" data-count="{{ entity.count }}" data-featured="{{ 'true' if entity.featured else 'false' }}" href="{{ url_for('admin.list_records', model_key=entity.key) }}"><span class="table-card-icon">{{ entity.label[:2]|upper }}</span><span><strong>{{ entity.label }}</strong><small>{{ entity.count }} records</small></span><b>→</b></a>
+          {% endfor %}
+        </div>
+        <p class="directory-empty" hidden>No tables match this search.</p>
+      </details>
+      <p class="database-note">Sensitive account credentials are excluded from record views. Use care when editing or deleting linked data.</p>
+    </section>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='admin-database.js') }}" defer></script>
+{% endblock %}

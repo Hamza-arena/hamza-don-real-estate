@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b4739">
+    <meta name="description" content="Sign in to Hamza Don Real Estate to continue your property search.">
+    <title>Sign in | Hamza Don Real Estate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <script src="login.js" defer></script>
+  </head>
+  <body>
+    <main class="login-frame">
+      <div class="browser-bar" aria-hidden="true">
+        <div class="window-dots"><i></i><i></i><i></i></div>
+        <span class="address-pill"><b>⌑</b> hamzadonrealestate.pk</span>
+        <span class="browser-tools">＋　▢</span>
+      </div>
+
+      <div class="login-layout">
+        <section class="form-side" aria-labelledby="login-title">
+          <a class="brand" href="index.html" aria-label="Hamza Don Real Estate home">
+            <span class="brand-mark" aria-hidden="true"><span>H</span><i>D</i></span>
+            <span class="brand-copy"><strong>Hamza Don <em>Real Estate</em></strong><small>SEARCH · ANALYZE · INVEST</small></span>
+          </a>
+
+          <form class="login-form" id="login-form" novalidate>
+            <div class="form-heading">
+              <h1 id="login-title">Welcome back</h1>
+              <p>Sign in to continue your property journey.</p>
+            </div>
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+            <label for="password">Password</label>
+            <div class="password-field">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="8" required>
+              <button type="button" id="toggle-password" aria-label="Show password" aria-pressed="false">◉</button>
+            </div>
+
+            <div class="form-options">
+              <label class="remember-option"><input type="checkbox" name="remember"> <span>Remember me</span></label>
+              <button class="text-action" type="button" id="forgot-button">Forgot password?</button>
+            </div>
+
+            <button class="submit-button" type="submit">Sign in <span>→</span></button>
+            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+            <p class="create-account">New to Hamza Don? <a href="index.html#search">Explore properties</a></p>
+            <p class="dashboard-previews">Preview demo pages: <a href="user-dashboard.html">User</a><span>·</span><a href="agent-dashboard.html">Agent</a><span>·</span><a href="admin-portal.html">Admin</a></p>
+            <p class="auth-note">Sign in uses your registered account. Super-admins and agents are sent to their protected workspace.</p>
+          </form>
+
+          <a class="back-home" href="index.html">← <span>Back to home</span></a>
+        </section>
+
+        <aside class="showcase-side" aria-label="Real estate highlights slideshow">
+          <div class="slides" aria-live="polite">
+            <article class="slide active slide-landmark" data-slide="0" aria-hidden="false">
+              <div class="slide-scrim"></div>
+              <div class="support-label"><span>✦</span> Your property partner</div>
+              <div class="mini-dashboard" aria-label="Sample property insights graphic">
+                <div class="dashboard-top"><strong>Property Insights</strong><span>DEMO</span></div>
+                <div class="dashboard-stats"><div><small>VALUE ESTIMATE</small><b>PKR 42.8M</b><em>↗ 8.4% sample trend</em></div><div><small>AREA INTEREST</small><b>Gulberg</b><em>↑ Growing demand</em></div></div>
+                <div class="chart"><span class="chart-line"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="slide-copy"><span class="slide-kicker">SEARCH · ANALYZE · INVEST</span><h2>See the bigger picture.</h2><p>Explore property insights for your next move in Pakistan.</p></div>
+            </article>
+            <article class="slide slide-villa" data-slide="1" aria-hidden="true">
+              <div class="slide-scrim"></div>
+              <div class="support-label"><span>⌂</span> Find a place to call home</div>
+              <div class="floating-stat"><small>FEATURED AREA</small><strong>DHA Lahore</strong><span>Homes for every next chapter</span></div>
+              <div class="slide-copy"><span class="slide-kicker">A HOME THAT FEELS RIGHT</span><h2>Make room for what matters.</h2><p>Browse welcoming homes and discover the neighbourhoods around them.</p></div>
+            </article>
+            <article class="slide slide-city" data-slide="2" aria-hidden="true">
+              <div class="slide-scrim"></div>
+              <div class="support-label"><span>↗</span> Think about your next move</div>
+              <div class="floating-stat"><small>INVESTMENT SNAPSHOT</small><strong>Compare with clarity</strong><span>Value · Risk · Potential return</span></div>
+              <div class="slide-copy"><span class="slide-kicker">BETTER INFORMED CHOICES</span><h2>Build your future, thoughtfully.</h2><p>Bring property details together and make your shortlist work harder.</p></div>
+            </article>
+          </div>
+          <div class="slide-controls">
+            <button class="slide-arrow" id="previous-slide" type="button" aria-label="Previous slide">‹</button>
+            <div class="slide-dots" role="tablist" aria-label="Choose a slideshow image">
+              <button class="slide-dot active" type="button" aria-label="Show slide 1" aria-selected="true"></button>
+              <button class="slide-dot" type="button" aria-label="Show slide 2" aria-selected="false"></button>
+              <button class="slide-dot" type="button" aria-label="Show slide 3" aria-selected="false"></button>
+            </div>
+            <button class="slide-arrow" id="next-slide" type="button" aria-label="Next slide">›</button>
+          </div>
+          <span class="slide-timer-label">Images change every 10 seconds</span>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

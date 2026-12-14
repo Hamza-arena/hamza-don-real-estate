@@ -1,0 +1,25 @@
+{
+  "model_name": "valuation",
+  "version": "synthetic-v2",
+  "feature_names": [
+    "city",
+    "locality",
+    "property_type",
+    "area_sqft",
+    "bedrooms",
+    "bathrooms",
+    "year_built",
+    "condition",
+    "floor",
+    "parking_spaces",
+    "distance_to_cbd_km",
+    "has_gas",
+    "has_electricity",
+    "has_water"
+  ],
+  "target_column": "sale_price_pkr",
+  "training_data": "data\\valuation\\valuation_train.csv",
+  "training_data_provenance": "synthetic",
+  "deployment_approved": false,
+  "created_at_utc": "2026-12-14T15:10:40.175363+00:00"
+}

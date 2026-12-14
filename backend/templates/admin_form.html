@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} {{ model_label }}{% endblock %}
+{% block body_class %}admin-database-page{% endblock %}
+{% block head_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='admin-database.css') }}">{% endblock %}
+{% block content %}
+<section class="record-page record-form"><a class="record-back" href="{{ url_for('admin.list_records', model_key=model_key) }}">← Back to {{ model_label }}</a><p class="database-eyebrow">DATABASE RECORD</p><h1>{{ action }} {{ model_label }}</h1><form method="post" class="panel form-panel" novalidate>{{ form.hidden_tag() }}<div class="form-grid">
+{% for field in form if field.name not in ['csrf_token', 'submit'] %}<div class="field {% if field.type == 'TextAreaField' %}full{% endif %}">{{ field.label }}{{ field() }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+</div>{{ form.submit(class_="button primary") }}</form></section>
+{% endblock %}

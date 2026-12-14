@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Hamza Don Real Estate{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+    {% block head_styles %}{% endblock %}
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('web.home') }}"><span class="brand-icon">HD</span><span>Hamza Don <b>Real Estate</b></span></a>
+      <nav aria-label="Main navigation">
+        <a href="{{ url_for('web.home') }}">Search</a>
+        <a href="{{ url_for('web.property_list') }}">Properties</a>
+        <a href="{{ url_for('web.property_create') }}">Add listing</a>
+        <a href="{{ url_for('admin.index') }}">Database admin</a>
+      </nav>
+    </header>
+    <main class="page-shell">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}<div class="flash-stack" aria-live="polite">
+          {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+        </div>{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer"><span>Hamza Don Real Estate</span><span>Estimates need independent verification.</span></footer>
+  </body>
+</html>

@@ -1,0 +1,106 @@
+{
+  "status": "connected",
+  "mode": "synthetic_development_only",
+  "production_approved": false,
+  "models": {
+    "risk": {
+      "version": "synthetic-v2",
+      "called_for_each_scored_listing": true
+    },
+    "valuation": {
+      "version": "synthetic-v2",
+      "called_for_each_scored_listing": true
+    },
+    "profit": {
+      "version": "synthetic-v2",
+      "called_for_each_scored_listing": true
+    }
+  },
+  "evaluated_count": 100,
+  "connectivity_smoke_listing_limit": 100,
+  "skipped_count": 0,
+  "answer": "Found 5 matching recommendation(s). Top match: apartment in Gulberg, Lahore at PKR 11,650,000; risk is low and ranking goal is balanced.",
+  "recommendations": [
+    {
+      "property_id": "HDRE000505",
+      "city": "Lahore",
+      "locality": "Gulberg",
+      "property_type": "apartment",
+      "asking_price_pkr": 11650000,
+      "predicted_valuation_pkr": 16691975,
+      "predicted_roi_3yr_pct": 11.42,
+      "predicted_risk_level": "low",
+      "score": 82.63,
+      "reasons": [
+        "Predicted risk level: low.",
+        "Predicted valuation is +43.3% versus asking price.",
+        "Predicted three-year net return: 11.4%."
+      ]
+    },
+    {
+      "property_id": "HDRE000103",
+      "city": "Lahore",
+      "locality": "Model Town",
+      "property_type": "house",
+      "asking_price_pkr": 18580000,
+      "predicted_valuation_pkr": 18254655,
+      "predicted_roi_3yr_pct": 14.76,
+      "predicted_risk_level": "low",
+      "score": 77.48,
+      "reasons": [
+        "Predicted risk level: low.",
+        "Predicted valuation is -1.8% versus asking price.",
+        "Predicted three-year net return: 14.8%."
+      ]
+    },
+    {
+      "property_id": "HDRE000313",
+      "city": "Lahore",
+      "locality": "Johar Town",
+      "property_type": "apartment",
+      "asking_price_pkr": 9600000,
+      "predicted_valuation_pkr": 16684838,
+      "predicted_roi_3yr_pct": 2.79,
+      "predicted_risk_level": "low",
+      "score": 74.8,
+      "reasons": [
+        "Predicted risk level: low.",
+        "Predicted valuation is +73.8% versus asking price.",
+        "Predicted three-year net return: 2.8%."
+      ]
+    },
+    {
+      "property_id": "HDRE000169",
+      "city": "Lahore",
+      "locality": "Bahria Town",
+      "property_type": "apartment",
+      "asking_price_pkr": 10390000,
+      "predicted_valuation_pkr": 15090801,
+      "predicted_roi_3yr_pct": 5.3,
+      "predicted_risk_level": "low",
+      "score": 74.74,
+      "reasons": [
+        "Predicted risk level: low.",
+        "Predicted valuation is +45.2% versus asking price.",
+        "Predicted three-year net return: 5.3%."
+      ]
+    },
+    {
+      "property_id": "HDRE000025",
+      "city": "Lahore",
+      "locality": "Gulberg",
+      "property_type": "apartment",
+      "asking_price_pkr": 8450000,
+      "predicted_valuation_pkr": 17704943,
+      "predicted_roi_3yr_pct": 0.91,
+      "predicted_risk_level": "low",
+      "score": 74.55,
+      "reasons": [
+        "Predicted risk level: low.",
+        "Predicted valuation is +109.5% versus asking price.",
+        "Predicted three-year net return: 0.9%."
+      ]
+    }
+  ],
+  "disclaimer": "SYNTHETIC DEVELOPMENT DEMO ONLY: listings and model outputs are simulated, not real properties or investment guidance. Do not use for purchase decisions."
+}

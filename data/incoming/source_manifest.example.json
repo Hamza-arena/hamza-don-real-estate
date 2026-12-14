@@ -1,0 +1,15 @@
+{
+  "source_reference": "",
+  "provenance": "not_attested",
+  "acquisition_date": "",
+  "permitted_use_status": "not_attested",
+  "permitted_use_reference": "",
+  "validation_fraction": 0.2,
+  "seed": 20261214,
+  "minimum_group_rows": 5,
+  "column_map": {
+    "risk": {},
+    "valuation": {},
+    "profit": {}
+  }
+}

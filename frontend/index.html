@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#032b25">
+    <meta name="description" content="Discover homes and explore property insights across Pakistan with Hamza Don Real Estate.">
+    <title>Hamza Don Real Estate | Smarter Property Decisions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <a class="brand" href="#top" aria-label="Hamza Don Real Estate home">
+        <span class="brand-mark" aria-hidden="true"><span>H</span><i>D</i></span>
+        <span class="brand-copy"><strong>Hamza Don <em>Real Estate</em></strong><small>SEARCH · ANALYZE · INVEST</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation">☰</button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="#top">Home</a>
+        <a href="#features">Features <span>⌄</span></a>
+        <a href="#journey">Solutions <span>⌄</span></a>
+        <a href="#about">About</a>
+        <a href="#properties">Insights <span>⌄</span></a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-button" href="#search" aria-label="Search properties">⌕</a>
+        <a class="login-link" href="login.html">Login</a>
+        <a class="button button-gold button-small" href="#search">Get Started <span>→</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-image" aria-hidden="true"></div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="hero-badge"><span></span> Pakistan’s AI-ready real estate experience</p>
+            <h1 id="hero-title">Smarter Decisions for a <em>Stronger Pakistan</em></h1>
+            <p class="hero-description">Discover, analyze and invest in real estate with a clearer view of properties, value and potential returns.</p>
+            <div class="hero-buttons">
+              <a class="button button-gold" href="#properties">Start Exploring <span>→</span></a>
+              <button class="demo-button" type="button" id="demo-button"><span class="play-icon">▶</span> Watch Demo</button>
+            </div>
+            <div class="happy-users"><div class="avatar-stack" aria-hidden="true"><span>AK</span><span>SA</span><span>HM</span><span>ZR</span></div><p><strong>10K+</strong><small>Happy property seekers</small></p></div>
+          </div>
+          <aside class="hero-stats" aria-label="Platform highlights">
+            <div><span class="stat-icon">↗</span><p><strong>+28%</strong><small>Property value growth*</small></p></div>
+            <div><span class="stat-icon gold-icon">✦</span><p><strong>95%</strong><small>Prediction accuracy*</small></p></div>
+            <small class="demo-note">*Sample demo metrics</small>
+          </aside>
+          <div class="search-widget" id="search">
+            <div class="search-tabs" role="tablist" aria-label="Explore tools">
+              <button class="search-tab selected" type="button" data-tool="Search Property"><span>⌂</span> Search Property</button>
+              <button class="search-tab" type="button" data-tool="Ask AI"><span>✿</span> Ask AI</button>
+              <button class="search-tab" type="button" data-tool="Compare"><span>▣</span> Compare</button>
+              <button class="search-tab" type="button" data-tool="Investment Simulator"><span>▥</span> Investment Simulator</button>
+            </div>
+            <form class="quick-search" id="search-form">
+              <label class="search-keyword"><span aria-hidden="true">⌕</span><input name="query" type="search" placeholder="Search location, property type..." aria-label="Search location or property type"></label>
+              <label class="select-wrap"><span class="visually-hidden">Property type</span><select name="property_type"><option value="">All Types</option><option value="villa">Villa</option><option value="apartment">Apartment</option><option value="family home">Family Home</option><option value="commercial">Commercial</option></select></label>
+              <label class="select-wrap city-select"><span class="visually-hidden">City</span><select name="city"><option value="">All Pakistan</option><option value="Lahore">Lahore</option><option value="Islamabad">Islamabad</option><option value="Karachi">Karachi</option></select></label>
+              <button type="submit" class="search-submit">Search</button>
+            </form>
+            <p class="search-feedback" id="search-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="hero-swoop" aria-hidden="true"></div>
+      </section>
+
+      <section class="feature-strip" id="features" aria-label="Property tools">
+        <a href="#properties" class="feature-item"><span class="feature-icon">⌂</span><span><strong>AI Property Search</strong><small>Find better options</small></span></a>
+        <a href="#journey" class="feature-item"><span class="feature-icon">▥</span><span><strong>Property Valuation</strong><small>Explore estimates</small></span></a>
+        <a href="#journey" class="feature-item"><span class="feature-icon">↗</span><span><strong>Investment Simulator</strong><small>Plan your returns</small></span></a>
+        <a href="#journey" class="feature-item"><span class="feature-icon">⬟</span><span><strong>Risk Intelligence</strong><small>Know what to check</small></span></a>
+        <a href="#properties" class="feature-item"><span class="feature-icon">⚖</span><span><strong>Property Comparison</strong><small>Compare your shortlist</small></span></a>
+      </section>
+
+      <section class="journey section-shell" id="journey">
+        <div class="journey-intro" id="about">
+          <span class="section-tag"><i></i> HOW IT WORKS</span>
+          <h2>Your Real Estate<br>Journey <em>Made Simple</em></h2>
+          <p>From search to investment, Hamza Don Real Estate helps you explore your options at every step.</p>
+          <a href="#features" class="button button-green">Explore Features <span>→</span></a>
+        </div>
+        <div class="journey-steps">
+          <article class="step-card"><span class="step-number">1</span><div class="step-art map-art"><span>⌕ Search property</span><b>⌖</b></div><h3>Search &amp; Explore</h3><p>Browse homes across Lahore and beyond.</p></article>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <article class="step-card"><span class="step-number">2</span><div class="step-art ai-art"><span class="robot">●</span><b>Ask about a property<br>and get helpful insights</b></div><h3>Ask AI</h3><p>Get a clearer view of the details.</p></article>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <article class="step-card"><span class="step-number">3</span><div class="step-art chart-art"><span>↗</span><i></i><i></i><i></i><i></i></div><h3>Analyze &amp; Compare</h3><p>Review value, return and risk estimates.</p></article>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <article class="step-card"><span class="step-number">4</span><div class="step-art home-art"><span>⌂</span><b>Find your next home</b></div><h3>Invest with Confidence</h3><p>Make a more informed decision.</p></article>
+        </div>
+      </section>
+
+      <section class="properties-section" id="properties">
+        <div class="property-heading section-shell">
+          <div><span class="section-tag"><i></i> FEATURED PICKS</span><h2>Explore Prime<br><em>Properties in Pakistan</em></h2><p>From family homes to investment opportunities, find a place that fits your plans.</p></div>
+          <a class="button button-green" href="#search">Browse Properties <span>→</span></a>
+        </div>
+        <div class="property-grid section-shell" id="property-grid">
+          <article class="property-card" data-type="villa" data-city="Lahore" data-search="luxury villa dha lahore house">
+            <div class="property-photo"><img src="assets/villa-dha.webp" alt="Modern luxury villa with landscaped garden" loading="lazy"><span class="sale-tag">For Sale</span><button class="favorite" type="button" aria-label="Save Luxury Villa">♡</button></div>
+            <div class="property-info"><h3>Luxury Villa – DHA Lahore</h3><p class="property-location"><span>⌖</span> DHA Phase 6, Lahore</p><div class="property-bottom"><strong>PKR 85,000,000</strong><a href="#search" aria-label="Explore Luxury Villa">→</a></div></div>
+          </article>
+          <article class="property-card" data-type="apartment" data-city="Lahore" data-search="modern apartment gulberg lahore">
+            <div class="property-photo"><img src="assets/apartment-gulberg.webp" alt="Modern apartment building with landscaped grounds" loading="lazy"><span class="sale-tag">For Sale</span><button class="favorite" type="button" aria-label="Save Modern Apartment">♡</button></div>
+            <div class="property-info"><h3>Modern Apartment – Gulberg</h3><p class="property-location"><span>⌖</span> Gulberg, Lahore</p><div class="property-bottom"><strong>PKR 42,000,000</strong><a href="#search" aria-label="Explore Modern Apartment">→</a></div></div>
+          </article>
+          <article class="property-card" data-type="family home" data-city="Lahore" data-search="family home bahria town lahore house">
+            <div class="property-photo"><img src="assets/family-bahria.webp" alt="Contemporary family home surrounded by greenery" loading="lazy"><span class="sale-tag">For Sale</span><button class="favorite" type="button" aria-label="Save Family Home">♡</button></div>
+            <div class="property-info"><h3>Family Home – Bahria Town</h3><p class="property-location"><span>⌖</span> Bahria Town, Lahore</p><div class="property-bottom"><strong>PKR 68,000,000</strong><a href="#search" aria-label="Explore Family Home">→</a></div></div>
+          </article>
+          <article class="property-card" data-type="commercial" data-city="Lahore" data-search="commercial plot johar town lahore investment">
+            <div class="property-photo"><img src="assets/commercial-johar.webp" alt="Contemporary commercial tower against the sky" loading="lazy"><span class="sale-tag">For Sale</span><button class="favorite" type="button" aria-label="Save Commercial Plot">♡</button></div>
+            <div class="property-info"><h3>Commercial Plot – Johar Town</h3><p class="property-location"><span>⌖</span> Johar Town, Lahore</p><div class="property-bottom"><strong>PKR 120,000,000</strong><a href="#search" aria-label="Explore Commercial Plot">→</a></div></div>
+          </article>
+        </div>
+        <p class="dummy-note section-shell">Sample listings and prices are for the landing page demo only.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span>H</span><i>D</i></span><span class="brand-copy"><strong>Hamza Don <em>Real Estate</em></strong><small>SMARTER PROPERTY DECISIONS</small></span></a>
+      <div class="footer-promise"><span>◎</span> Smarter Search <i></i><span>▥</span> Better Analysis <i></i><span>◉</span> Confident Choices</div>
+      <small>© 2026 Hamza Don Real Estate · Demo content</small>
+    </footer>
+    <dialog class="demo-dialog" id="demo-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><span class="dialog-play">▶</span><h2>Welcome to the property demo</h2><p>Explore sample listings and use the search bar to filter by location and property type. Model-powered recommendations will connect here in a later step.</p><button class="button button-green" id="dialog-explore" type="button">Explore listings <span>→</span></button></dialog>
+  </body>
+</html>

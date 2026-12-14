@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f8f6">
+    <title>My Dashboard | Hamza Don Real Estate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="dashboard.js" defer></script>
+    <script src="user-dashboard.js" defer></script>
+    <script src="auth-user.js" defer></script>
+  </head>
+  <body data-dashboard="user">
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="dash-brand" href="index.html"><span class="dash-mark">H<i>D</i></span><span><strong>Hamza Don <em>Real Estate</em></strong><small>SEARCH · ANALYZE · INVEST</small></span></a>
+        <p class="sidebar-label">WORKSPACE</p>
+        <nav class="side-nav" aria-label="User dashboard navigation">
+          <a class="side-link active" href="#overview"><span>▦</span> Dashboard</a>
+          <a class="side-link" href="user-search.html"><span>⌕</span> Search Properties</a>
+          <a class="side-link" href="user-search.html#ai-picks"><span>✦</span> AI Shortlist <b class="nav-count">3</b></a>
+          <a class="side-link" href="viewings-saved.html#saved"><span>♡</span> Saved Properties</a>
+          <a class="side-link" href="user-search.html"><span>⌕</span> Saved Searches</a>
+          <a class="side-link" href="property-insights.html"><span>◷</span> My Insights</a>
+          <a class="side-link" href="offers-payments.html"><span>⇄</span> Offers &amp; Payments</a>
+          <a class="side-link" href="viewings-saved.html"><span>▣</span> Viewings &amp; Calendar</a>
+        </nav>
+        <p class="sidebar-label sidebar-label-gap">ACCOUNT</p>
+        <nav class="side-nav" aria-label="Account navigation">
+          <a class="side-link" href="#profile"><span>♙</span> My Profile</a>
+          <a class="side-link" href="#profile"><span>⚙</span> Settings</a>
+          <a class="side-link" href="login.html" data-auth-logout><span>↪</span> Sign out</a>
+        </nav>
+        <div class="sidebar-promo"><span>PROPERTY PARTNER</span><strong>Find your next<br>place with clarity.</strong><a href="index.html#search">Explore homes <b>→</b></a></div>
+        <div class="sidebar-footer"><span class="demo-dot"></span> Demo workspace <small>Sample data</small></div>
+      </aside>
+
+      <main class="dashboard-main" id="overview">
+        <header class="dash-topbar">
+          <button class="sidebar-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+          <label class="global-search"><span>⌕</span><input type="search" placeholder="Search properties, areas, or features..." aria-label="Search the property catalogue"><kbd>⌘ K</kbd></label>
+          <div class="topbar-actions"><button class="notification-button" type="button" aria-label="Notifications">♧<i>2</i></button><span class="topbar-divider"></span><div class="account-chip" id="profile"><span class="profile-avatar" data-user-initials>AK</span><span><strong data-user-name>Ayesha Khan</strong><small>Property seeker</small></span><button type="button" aria-label="Account menu">⌄</button></div></div>
+        </header>
+
+        <section class="welcome-row"><div><p class="eyebrow">MONDAY · YOUR PROPERTY SPACE</p><h1>Welcome back, <span data-user-first-name>Ayesha</span> <span>✦</span></h1><p>Pick up where you left off and explore your property shortlist.</p></div><a class="button button-dark" href="index.html#search">Find a property <span>→</span></a></section>
+
+        <section class="user-hero" aria-label="Property discovery highlight">
+          <img src="assets/villa-dha.webp" alt="Contemporary home surrounded by greenery">
+          <div class="user-hero-shade"></div>
+          <div class="user-hero-copy"><span class="hero-kicker">A CLEARER PROPERTY JOURNEY</span><h2>Find a home that<br>fits your next chapter.</h2><p>Search, shortlist and compare your options in one place.</p><a class="button button-light" href="index.html#search">Explore properties <span>→</span></a></div>
+          <div class="hero-mini-card"><span class="mini-icon">⌂</span><span><small>YOUR SHORTLIST</small><strong>4 properties saved</strong></span><b>→</b></div>
+        </section>
+
+        <section class="metric-row" aria-label="Your property activity">
+          <article class="metric-card"><span class="metric-icon mint">♡</span><div><small>Saved properties</small><strong data-user-count="saved_properties">04</strong><em data-user-count-note="saved_properties">Across 3 locations · sample</em></div><span class="metric-trend">↗</span></article>
+          <article class="metric-card"><span class="metric-icon blue">⌕</span><div><small>Saved searches</small><strong data-user-count="saved_searches">03</strong><em data-user-count-note="saved_searches">Last search 2 days ago · sample</em></div><span class="metric-trend">↗</span></article>
+          <article class="metric-card"><span class="metric-icon gold">✦</span><div><small>Shortlist match</small><strong data-user-count="profile_match">85%</strong><em data-user-count-note="profile_match">Sample profile match</em></div><span class="metric-trend">↗</span></article>
+          <article class="metric-card"><span class="metric-icon lavender">◷</span><div><small>Recently viewed</small><strong data-user-count="recently_viewed">12</strong><em data-user-count-note="recently_viewed">This month · sample</em></div><span class="metric-trend">↗</span></article>
+        </section>
+
+        <section class="main-grid">
+          <article class="panel activity-panel" id="insights">
+            <div class="panel-heading"><div><h2>Your search activity</h2><p>Property views over the last 6 months <span class="sample-label">SAMPLE</span></p></div><button class="select-button" type="button">Last 6 months ⌄</button></div>
+            <div class="chart-legend"><span><i class="legend-green"></i> Property views</span><span><i class="legend-mint"></i> Saved</span></div>
+            <div class="activity-chart"><div class="chart-y-labels"><span>30</span><span>20</span><span>10</span><span>0</span></div><svg viewBox="0 0 640 210" role="img" aria-label="Sample property search activity chart"><defs><linearGradient id="userChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#16875d" stop-opacity=".20"/><stop offset="1" stop-color="#16875d" stop-opacity="0"/></linearGradient></defs><path class="chart-gridline" d="M0 20H640M0 75H640M0 130H640M0 185H640"/><path class="chart-area" d="M0 142 L106 102 L213 124 L320 66 L426 92 L533 43 L640 60 L640 185 L0 185Z"/><path class="chart-path" d="M0 142 L106 102 L213 124 L320 66 L426 92 L533 43 L640 60"/><path class="chart-path chart-path-light" d="M0 164 L106 147 L213 156 L320 133 L426 143 L533 119 L640 126"/><g class="chart-points"><circle cx="0" cy="142" r="5"/><circle cx="106" cy="102" r="5"/><circle cx="213" cy="124" r="5"/><circle cx="320" cy="66" r="5"/><circle cx="426" cy="92" r="5"/><circle cx="533" cy="43" r="5"/><circle cx="640" cy="60" r="5"/></g></svg><div class="chart-x-labels"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>
+          </article>
+
+          <article class="panel shortlist-panel" id="recommendations">
+            <div class="panel-heading"><div><h2>Suggested for you</h2><p>Sample shortlist · Lahore</p></div><a class="small-link" href="index.html#properties">View all →</a></div>
+            <div id="user-shortlist-preview"><div class="suggested-property"><img src="assets/villa-dha.webp" alt="Sample luxury home in DHA Lahore"><div class="suggested-copy"><span class="match-badge">85% sample profile match</span><h3>Contemporary Family Home</h3><p>⌖ DHA Phase 6, Lahore</p><div><strong>PKR 85,000,000</strong><a href="index.html#properties">Details →</a></div></div></div><div class="insight-notice"><span>✦</span><p><strong>AI insights are in development</strong><small>Current model scores use synthetic data and are shown for demo only.</small></p></div></div>
+          </article>
+
+          <article class="panel saved-panel" id="saved">
+            <div class="panel-heading"><div><h2>Saved properties</h2><p>Your recent favourites</p></div><a class="small-link" href="index.html#properties">See all →</a></div>
+            <div class="saved-list" id="user-saved-properties">
+              <a class="saved-row" href="index.html#properties"><img src="assets/apartment-gulberg.webp" alt="Sample modern apartment"><span><strong>Modern Apartment</strong><small>Gulberg, Lahore · 3 beds</small></span><b>PKR 42M</b><i>♡</i></a>
+              <a class="saved-row" href="index.html#properties"><img src="assets/family-bahria.webp" alt="Sample family home"><span><strong>Family Home</strong><small>Bahria Town, Lahore · 4 beds</small></span><b>PKR 68M</b><i>♡</i></a>
+              <a class="saved-row" href="index.html#properties"><img src="assets/commercial-johar.webp" alt="Sample commercial building"><span><strong>Commercial Plot</strong><small>Johar Town, Lahore</small></span><b>PKR 120M</b><i>♡</i></a>
+            </div>
+          </article>
+
+          <article class="panel searches-panel" id="searches">
+            <div class="panel-heading"><div><h2>Recent searches</h2><p>Pick up a search again</p></div><span class="panel-icon">⌕</span></div>
+            <div class="user-search-list" id="user-saved-searches">
+              <a class="search-row" href="user-search.html"><span class="search-row-icon">⌕</span><span><strong>3-bedroom homes</strong><small>DHA Lahore · Up to PKR 90M · sample</small></span><b>→</b></a>
+              <a class="search-row" href="user-search.html"><span class="search-row-icon">⌕</span><span><strong>Apartments for investment</strong><small>Gulberg · Balanced goal · sample</small></span><b>→</b></a>
+              <a class="search-row" href="user-search.html"><span class="search-row-icon">⌕</span><span><strong>Family home</strong><small>Bahria Town Lahore · 4 beds · sample</small></span><b>→</b></a>
+            </div>
+          </article>
+        </section>
+
+        <footer class="dashboard-disclaimer"><span>ⓘ</span> Demo dashboard with sample activity and listings. Synthetic model estimates are not real valuations, investment advice, or verified property information.</footer>
+      </main>
+    </div>
+  </body>
+</html>

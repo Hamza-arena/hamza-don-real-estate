@@ -12,6 +12,9 @@ import pandas as pd
 from hamza_don_real_estate.core.model_registry import load_model
 from hamza_don_real_estate.core.paths import MODEL_ARTIFACTS_DIR
 from hamza_don_real_estate.models.valuation.real_data import canonical_inputs
+from hamza_don_real_estate.services.risk_rules import risk_assessment
+from hamza_don_real_estate.services.profit_rules import calculate_profit
+from hamza_don_real_estate.services.closing_assumption import current_assumption
 
 MODEL_NAMES = ("risk", "valuation", "profit")
 MODEL_TARGETS = {
@@ -100,6 +103,22 @@ class ModelClient:
         return value
 
 
+class RuleRiskClient:
+    synthetic_mode = False
+    provenance = "rule_based_assumption"
+    def predict(self, listing):
+        return risk_assessment(listing).get("band")
+
+
+class RuleProfitClient:
+    synthetic_mode = False
+    provenance = "rule_based_assumption"
+    def predict(self, listing):
+        closing = current_assumption().closing_price(listing.get("asking_price_pkr", 0), listing.get("city"), listing.get("property_type"))
+        result = calculate_profit(closing, listing.get("monthly_rent_pkr"), listing.get("annual_maintenance_pkr", 0), listing.get("annual_property_tax_pkr", 0), current_assumption().acquisition_cost_pct)
+        return result.get("net_yield_pct") if result.get("net_yield_pct") is not None else 0.0
+
+
 def load_model_clients(root: Path = MODEL_ARTIFACTS_DIR) -> dict[str, ModelClient]:
     allow_synthetic = os.getenv("HDRE_SYNTHETIC_DEMO", "false").casefold() == "true"
     default_version = "synthetic-v2" if allow_synthetic else "v1"
@@ -115,7 +134,11 @@ def _load_model_clients_cached(
     root: Path, versions: tuple[tuple[str, str], ...], allow_synthetic: bool
 ) -> dict[str, ModelClient]:
     # Load all three before processing any listing; no partial recommendation set.
+    # Valuation remains the only ML component backed by verified real asking prices.
+    # Risk and profit are explicit rule engines, never synthetic ML bundles.
+    valuation_name, valuation_version = versions[1]
     return {
-        name: ModelClient(name, version, root=root, allow_synthetic=allow_synthetic)
-        for name, version in versions
+        "risk": RuleRiskClient(),
+        "valuation": ModelClient(valuation_name, valuation_version, root=root, allow_synthetic=False),
+        "profit": RuleProfitClient(),
     }

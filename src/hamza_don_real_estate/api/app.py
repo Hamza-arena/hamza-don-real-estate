@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 
 from hamza_don_real_estate.api.routes.recommendations import router as recommendations_router
 from hamza_don_real_estate.models.valuation.real_data import canonical_inputs
+from hamza_don_real_estate.services.closing_assumption import current_assumption
 
 app = FastAPI(title="Hamza Don Real Estate", version="0.1.0")
 cors_origins = [
@@ -68,8 +69,12 @@ def predict_valuation(request: ValuationRequest) -> dict:
         if metadata.get("output_transform") == "log1p":
             import numpy as np
             prediction = float(np.expm1(prediction))
+        assumption = current_assumption()
         return {
             "predicted_asking_price_pkr": max(0, round(prediction, 2)),
+            "estimated_closing_price_pkr": assumption.closing_price(prediction, request.city, request.property_type),
+            "closing_assumption": assumption.as_dict(),
+            "price_basis": "asking_price (model) + assumed closing discount",
             "model_version": version,
             "target": metadata.get("target_semantics", "listing asking price, not completed transaction price"),
         }

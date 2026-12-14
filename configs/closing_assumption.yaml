@@ -1,0 +1,5 @@
+# Asking-price export has no completed-transaction labels.
+closing_discount_pct: 30
+overrides: []
+source: "assumption"
+acquisition_cost_pct: 0

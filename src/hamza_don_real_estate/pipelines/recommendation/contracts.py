@@ -10,7 +10,8 @@ class RecommendationRequest(BaseModel):
     min_price_pkr: int | None = Field(default=None, gt=0)
     max_price_pkr: int | None = Field(default=None, gt=0)
     min_bedrooms: int | None = Field(default=None, ge=0, le=20)
-    goal: Literal["balanced", "low_risk", "high_return"] = "balanced"
+    goal: Literal["balanced", "low_risk", "high_return", "value", "yield", "safety"] = "balanced"
+    price_basis: Literal["asking", "estimated_closing"] = "asking"
     limit: int = Field(default=5, ge=1, le=20)
 
     @model_validator(mode="after")
@@ -35,6 +36,15 @@ class PropertyRecommendation(BaseModel):
     predicted_risk_level: str
     score: float
     reasons: list[str]
+    listing_asking_price_pkr: int | None = None
+    predicted_asking_price_pkr: int | None = None
+    estimated_closing_price_pkr: float | None = None
+    fair_closing_estimate_pkr: float | None = None
+    price_basis: str = "asking_price (model) + assumed closing discount"
+    closing_assumption: dict | None = None
+    fairness: dict | None = None
+    profit: dict | None = None
+    risk: dict | None = None
 
 
 class RecommendationResponse(BaseModel):
@@ -43,3 +53,6 @@ class RecommendationResponse(BaseModel):
     evaluated_count: int
     skipped_count: int
     disclaimer: str
+    price_basis: str = "asking_price_model_with_assumed_closing_discount"
+    closing_assumption: dict | None = None
+    provenance: dict | None = None

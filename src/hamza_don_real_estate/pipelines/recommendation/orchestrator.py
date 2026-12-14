@@ -10,6 +10,9 @@ from hamza_don_real_estate.pipelines.recommendation.contracts import (
 )
 from hamza_don_real_estate.pipelines.recommendation.listings import CsvListingProvider
 from hamza_don_real_estate.pipelines.recommendation.model_clients import load_model_clients
+from hamza_don_real_estate.services.closing_assumption import current_assumption
+from hamza_don_real_estate.services.profit_rules import calculate_profit
+from hamza_don_real_estate.services.risk_rules import risk_assessment
 
 logger = logging.getLogger(__name__)
 
@@ -60,6 +63,24 @@ class RecommendationPipeline:
                     predicted_roi_3yr_pct=profit,
                     goal=request.goal,
                 )
+                assumption = current_assumption()
+                asking = float(listing["asking_price_pkr"])
+                predicted = float(valuation)
+                closing = assumption.closing_price(asking, listing.get("city"), listing.get("property_type"))
+                fair_closing = assumption.closing_price(predicted, listing.get("city"), listing.get("property_type"))
+                ratio = asking / predicted if predicted else None
+                verdict = "underpriced" if ratio is not None and ratio < .85 else "overpriced" if ratio is not None and ratio > 1.15 else "fair"
+                item.update({
+                    "listing_asking_price_pkr": int(round(asking)),
+                    "predicted_asking_price_pkr": int(round(predicted)),
+                    "estimated_closing_price_pkr": closing,
+                    "fair_closing_estimate_pkr": fair_closing,
+                    "price_basis": "asking_price (model) + assumed closing discount",
+                    "closing_assumption": assumption.as_dict(),
+                    "fairness": {"ratio": round(ratio, 4), "verdict": verdict, "thresholds": {"underpriced_below": .85, "overpriced_above": 1.15}},
+                    "profit": calculate_profit(closing, listing.get("monthly_rent_pkr"), listing.get("annual_maintenance_pkr", 0), listing.get("annual_property_tax_pkr", 0), assumption.acquisition_cost_pct),
+                    "risk": risk_assessment(listing, ratio),
+                })
                 item["reasons"] = self._reasons(item, request)
                 scored.append(item)
             except Exception:
@@ -79,6 +100,8 @@ class RecommendationPipeline:
             evaluated_count=len(scored),
             skipped_count=skipped,
             disclaimer=self._disclaimer(models),
+            closing_assumption=current_assumption().as_dict(),
+            provenance={"valuation": "verified_real_asking_prices", "risk": "rule_based_assumption", "profit": "rule_based_assumption"},
         )
 
     @staticmethod
@@ -89,8 +112,8 @@ class RecommendationPipeline:
                 "not real properties or investment guidance. Do not use for purchase decisions."
             )
         return (
-            "Prices, risk levels, and three-year returns are model estimates, not guarantees. "
-            "Verify listing details, documents, and market data independently."
+            "Estimates only. Closing price is an assumption (30% below asking), not verified transaction data. "
+            "Risk and profit are rule-based assumptions; verify listing details, documents, and market data independently."
         )
 
     @staticmethod

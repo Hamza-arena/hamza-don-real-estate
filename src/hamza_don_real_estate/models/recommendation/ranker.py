@@ -29,6 +29,7 @@ def score_candidate(
     goal: str,
 ) -> dict[str, Any]:
     """Score one listing; the three model outputs are all required."""
+    goal = {"value": "balanced", "yield": "high_return", "safety": "low_risk"}.get(goal, goal)
     if goal not in WEIGHTS:
         raise ValueError(f"Unsupported recommendation goal: {goal}")
     asking_price = _number(listing.get("asking_price_pkr"), "asking price")

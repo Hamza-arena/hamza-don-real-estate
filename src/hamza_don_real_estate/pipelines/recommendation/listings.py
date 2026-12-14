@@ -8,6 +8,7 @@ from typing import Any
 
 from hamza_don_real_estate.core.paths import PROJECT_ROOT
 from hamza_don_real_estate.pipelines.recommendation.contracts import RecommendationRequest
+from hamza_don_real_estate.services.closing_assumption import closing_price
 
 REQUIRED_COLUMNS = {
     "property_id", "city", "locality", "property_type", "asking_price_pkr",
@@ -68,14 +69,17 @@ class CsvListingProvider:
                         item.pop("risk_level", None)
                         item.pop("net_roi_3yr_pct", None)
                     for column in NUMERIC_COLUMNS:
+                        if item.get(column, "") in (None, ""):
+                            item[column] = None
+                            continue
                         item[column] = float(item[column])
                         if not math.isfinite(item[column]):
                             raise ListingDataError("Listing source has a non-finite numeric value")
-                    if item["asking_price_pkr"] <= 0 or item["area_sqft"] <= 0:
+                    if item["asking_price_pkr"] is None or item["area_sqft"] is None or item["asking_price_pkr"] <= 0 or item["area_sqft"] <= 0:
                         raise ListingDataError("Listing source has invalid price or area values")
-                    if item["bedrooms"] < 0 or item["document_completeness_pct"] > 100:
+                    if item["bedrooms"] is not None and item["bedrooms"] < 0 or item["document_completeness_pct"] is not None and item["document_completeness_pct"] > 100:
                         raise ListingDataError("Listing source has out-of-range property attributes")
-                    for column in ("city", "locality", "property_type", "condition", "legal_status", "flood_zone"):
+                    for column in ("city", "locality", "property_type"):
                         if not str(item.get(column, "")).strip():
                             raise ListingDataError("Listing source has an empty required text value")
                     if self._matches(item, request):
@@ -92,9 +96,10 @@ class CsvListingProvider:
             return False
         if request.property_type and str(item["property_type"]).casefold() != request.property_type:
             return False
-        if request.min_price_pkr is not None and item["asking_price_pkr"] < request.min_price_pkr:
+        price = item["asking_price_pkr"] if request.price_basis == "asking" else closing_price(item["asking_price_pkr"], item.get("city"), item.get("property_type"))
+        if request.min_price_pkr is not None and price < request.min_price_pkr:
             return False
-        if request.max_price_pkr is not None and item["asking_price_pkr"] > request.max_price_pkr:
+        if request.max_price_pkr is not None and price > request.max_price_pkr:
             return False
         if request.min_bedrooms is not None and item["bedrooms"] < request.min_bedrooms:
             return False

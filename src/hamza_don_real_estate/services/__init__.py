@@ -1,1 +1,1 @@
-"""Application services that connect the API to model bundles."""
+"""Small, dependency-light business services."""
